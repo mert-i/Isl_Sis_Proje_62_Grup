@@ -1,0 +1,13 @@
+# Derleme çıktıları
+build/
+*.o
+sim
+sim.exe
+*.exe
+
+# Ödev ekran görüntüleri (yerel referans)
+docs/odev/
+
+# Çalışma zamanı log dosyaları
+logs/
+
