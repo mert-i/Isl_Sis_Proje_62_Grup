@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<rect width="800" height="320" fill="#ffffff" rx="6"/>
+
+<rect x="1" y="1" width="798" height="318" fill="none" stroke="#e2e8f0" rx="6"/>
+<text x="400" y="25" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">CPU Kullanımı (%) ve Kilitlenme Sıklığı (olay/dk) Karşılaştırması</text>
+<text x="225.0" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">CPU Kullanım Oranı (%)</text>
+<line x1="55" y1="240.0" x2="395" y2="240.0" stroke="#e2e8f0"/>
+<text x="49" y="244.0" text-anchor="end" font-size="9.5" fill="#475569">0%</text>
+<line x1="55" y1="193.8" x2="395" y2="193.8" stroke="#e2e8f0"/>
+<text x="49" y="197.8" text-anchor="end" font-size="9.5" fill="#475569">4%</text>
+<line x1="55" y1="147.5" x2="395" y2="147.5" stroke="#e2e8f0"/>
+<text x="49" y="151.5" text-anchor="end" font-size="9.5" fill="#475569">8%</text>
+<line x1="55" y1="101.2" x2="395" y2="101.2" stroke="#e2e8f0"/>
+<text x="49" y="105.2" text-anchor="end" font-size="9.5" fill="#475569">12%</text>
+<line x1="55" y1="55.0" x2="395" y2="55.0" stroke="#e2e8f0"/>
+<text x="49" y="59.0" text-anchor="end" font-size="9.5" fill="#475569">16%</text>
+<line x1="55" y1="240" x2="395" y2="240" stroke="#64748b"/>
+<rect x="67.3" y="211.3" width="32" height="28.7" fill="#0284c7" rx="3"/>
+<text x="83.3" y="206.3" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2.48%</text>
+<text x="83.3" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D1</text>
+<rect x="124.0" y="80.7" width="32" height="159.3" fill="#0284c7" rx="3"/>
+<text x="140.0" y="75.7" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">13.78%</text>
+<text x="140.0" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D2</text>
+<rect x="180.7" y="218.5" width="32" height="21.5" fill="#0284c7" rx="3"/>
+<text x="196.7" y="213.5" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">1.86%</text>
+<text x="196.7" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D3</text>
+<rect x="237.3" y="183.0" width="32" height="57.0" fill="#0284c7" rx="3"/>
+<text x="253.3" y="178.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">4.93%</text>
+<text x="253.3" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D3-K</text>
+<rect x="294.0" y="216.8" width="32" height="23.2" fill="#0284c7" rx="3"/>
+<text x="310.0" y="211.8" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2.01%</text>
+<text x="310.0" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D4</text>
+<rect x="350.7" y="222.7" width="32" height="17.3" fill="#0284c7" rx="3"/>
+<text x="366.7" y="217.7" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">1.50%</text>
+<text x="366.7" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D5</text>
+<text x="607.5" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Kilitlenme Sıklığı (olay/dk)</text>
+<line x1="445" y1="240.0" x2="770" y2="240.0" stroke="#e2e8f0"/>
+<text x="439" y="244.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="445" y1="178.3" x2="770" y2="178.3" stroke="#e2e8f0"/>
+<text x="439" y="182.3" text-anchor="end" font-size="9.5" fill="#475569">250</text>
+<line x1="445" y1="116.7" x2="770" y2="116.7" stroke="#e2e8f0"/>
+<text x="439" y="120.7" text-anchor="end" font-size="9.5" fill="#475569">500</text>
+<line x1="445" y1="55.0" x2="770" y2="55.0" stroke="#e2e8f0"/>
+<text x="439" y="59.0" text-anchor="end" font-size="9.5" fill="#475569">750</text>
+<line x1="445" y1="240" x2="770" y2="240" stroke="#64748b"/>
+<rect x="456.1" y="240.0" width="32" height="2.0" fill="#94a3b8" rx="3"/>
+<text x="472.1" y="235.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">0.00</text>
+<text x="472.1" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D1</text>
+<rect x="510.2" y="240.0" width="32" height="2.0" fill="#94a3b8" rx="3"/>
+<text x="526.2" y="235.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">0.00</text>
+<text x="526.2" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D2</text>
+<rect x="564.4" y="239.8" width="32" height="2.0" fill="#dc2626" rx="3"/>
+<text x="580.4" y="234.8" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">1.00</text>
+<text x="580.4" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D3</text>
+<rect x="618.6" y="79.2" width="32" height="160.8" fill="#dc2626" rx="3"/>
+<text x="634.6" y="74.2" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">652.01</text>
+<text x="634.6" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D3-K</text>
+<rect x="672.8" y="240.0" width="32" height="2.0" fill="#94a3b8" rx="3"/>
+<text x="688.8" y="235.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">0.00</text>
+<text x="688.8" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D4</text>
+<rect x="726.9" y="240.0" width="32" height="2.0" fill="#94a3b8" rx="3"/>
+<text x="742.9" y="235.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">0.00</text>
+<text x="742.9" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">D5</text>
+<text x="400" y="295" text-anchor="middle" font-size="10" fill="#475569">D1: Deney 1 | D2: Deney 2 | D3: Deney 3 (kurtarma kapalı, 1 olay) | D3-K: Deney 3 (kurtarma açık, 653 olay) | D4: Deney 4 | D5: Deney 5</text>
+<text x="400" y="311" text-anchor="middle" font-size="9.5" fill="#64748b">Kaynak: results/ozet.csv</text>
+</svg>

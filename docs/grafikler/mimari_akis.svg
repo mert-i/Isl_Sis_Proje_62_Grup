@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<rect width="820" height="320" fill="#f8fafc" rx="6"/>
+
+<rect x="1" y="1" width="818" height="318" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="6"/>
+<text x="410" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Sistem Mimarisi, Kilit Hiyerarşisi ve İzleme Akışı</text>
+<rect x="25" y="55" width="165" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="107.5" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Üretici İş Parçacıkları</text>
+<text x="107.5" y="95" text-anchor="middle" font-size="10.5" fill="#334155">Nanosaniye uyku + veri üretimi</text>
+
+<rect x="235" y="55" width="175" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="322.5" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Sınırlı FIFO Tamponlar</text>
+<text x="322.5" y="95" text-anchor="middle" font-size="10.5" fill="#334155">Mutex + Dolu/Boş Koşul Değ.</text>
+
+<rect x="455" y="55" width="165" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="537.5" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Tüketici İş Parçacıkları</text>
+<text x="537.5" y="95" text-anchor="middle" font-size="10.5" fill="#334155">Veri çıkarma + kilitsiz bekleme</text>
+
+<rect x="650" y="55" width="145" height="58" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="722.5" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Ara Dönüştürücü</text>
+<text x="722.5" y="95" text-anchor="middle" font-size="10.5" fill="#334155">Tüket -&gt; Uyu -&gt; Üret</text>
+
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#475569"/></marker></defs>
+<line x1="190" y1="84" x2="233" y2="84" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="410" y1="84" x2="453" y2="84" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 722 113 L 722 135 L 322 135 L 322 115" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="520" y="130" text-anchor="middle" font-size="10" fill="#6d28d9">İki aşamalı aktarım (tut-ve-bekle yok)</text>
+<rect x="40" y="165" width="220" height="62" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="150.0" y="187" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Merkezi İzleme Yöneticisi</text>
+<text x="150.0" y="205" text-anchor="middle" font-size="10.5" fill="#334155">Durum tablosu + bloke sayaçları</text>
+
+<rect x="300" y="165" width="230" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="415.0" y="187" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Kilitlenme İzleyicisi (50 ms)</text>
+<text x="415.0" y="205" text-anchor="middle" font-size="10.5" fill="#334155">Wait-for DFS + Sabit Nokta + Kurban</text>
+
+<rect x="570" y="165" width="220" height="62" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="680.0" y="187" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Loglama &amp; Performans Modülü</text>
+<text x="680.0" y="205" text-anchor="middle" font-size="10.5" fill="#334155">Monotonik Saat + Süreç CPU + CSV</text>
+
+<line x1="322" y1="113" x2="180" y2="163" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="260" y1="196" x2="298" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="530" y1="196" x2="568" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="250" width="750" height="48" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="415" y="270" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Katı Kilit Hiyerarşisi (Ters Sıra Yok)</text>
+<text x="415" y="288" text-anchor="middle" font-size="11" fill="#334155">1. Tampon / Kaynak Kilidi   →   2. İzleme Tablosu Kilidi (yaprak)   →   3. Loglayıcı Kilidi (yaprak)</text>
+</svg>

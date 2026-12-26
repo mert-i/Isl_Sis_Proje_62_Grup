@@ -20,7 +20,7 @@ SRCS := src/main.c \
         src/common/metrics.c
 OBJS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
-.PHONY: all clean deneyler
+.PHONY: all clean test deneyler teslim
 
 all: $(TARGET)
 
@@ -92,7 +92,13 @@ $(BUILD_DIR)/common/metrics.o: src/common/metrics.c src/common/metrics.h \
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET)
+	rm -rf $(BUILD_DIR) build_tsan $(TARGET) sim_tsan
+
+test: $(TARGET)
+	bash tests/test_calistir.sh
 
 deneyler:
 	bash deneyleri_calistir.sh
+
+teslim:
+	bash teslim_paketi.sh

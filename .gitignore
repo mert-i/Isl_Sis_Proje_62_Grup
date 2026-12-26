@@ -11,3 +11,8 @@ docs/odev/
 # Çalışma zamanı log dosyaları
 logs/
 
+# ThreadSanitizer geçici çıktıları ve teslim arşivi
+build_tsan/
+sim_tsan
+*_teslim.zip
+
