@@ -1,0 +1,13 @@
+[17:49:31.440] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 60 sn, tampon: 1, iş parçacığı: 4).
+[17:49:31.441] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms).
+[17:49:31.441] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms).
+[17:49:31.441] [C1    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:49:31.441] [C2    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:49:31.441] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:50:31.441] [SISTEM] [BILGI   ] Çalışma süresi (60 sn) doldu; temiz kapanış başlatılıyor.
+[17:50:31.444] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 1192, tespit: 0).
+[17:50:31.453] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 5801).
+[17:50:31.453] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 5801).
+[17:50:31.453] [C2    ] [BILGI   ] Tüketici sonlandı (tüketilen: 5801).
+[17:50:31.453] [C1    ] [BILGI   ] Tüketici sonlandı (tüketilen: 5801).
+[17:50:31.460] [SISTEM] [BILGI   ] Tüm iş parçacıkları (4) temiz biçimde sonlandı.

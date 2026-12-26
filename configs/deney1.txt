@@ -1,0 +1,16 @@
+A[6] // paylaşılan A tamponunun boyutu
+t:60 // deney çalışma süresi (sn)
+
+// 2 üretici (10 ms)
+P1>A
+P2>A
+
+// 2 tüketici (10 ms)
+A>C1
+A>C2
+
+// Zamanlamalar
+P1:10
+P2:10
+C1:10
+C2:10

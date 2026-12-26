@@ -2,7 +2,9 @@
 
 #include "common/buffer.h"
 #include "common/config.h"
+#include "common/deadlock.h"
 #include "common/logger.h"
+#include "common/metrics.h"
 #include "common/sync.h"
 #include "common/task.h"
 #include "common/utils.h"
@@ -43,11 +45,12 @@ static void kullanim_yazdir(const char *program_adi) {
     printf("Seçenekler:\n");
     printf("  -v, --log-seviyesi <seviye>  0/sessiz, 1/normal (varsayılan), 2/detay\n");
     printf("  -l, --log-dosya <yol|yok>    Log dosya yolu (varsayılan: logs/simulasyon_*.log)\n");
+    printf("  -c, --csv <yol>              Performans metriklerini CSV dosyasına kaydeder\n");
     printf("  -h, --help                   Bu yardım mesajını gösterir\n\n");
     printf("Örnekler:\n");
     printf("  %s configs/ornek.txt\n", program_adi);
     printf("  %s -v 2 configs/ornek.txt\n", program_adi);
-    printf("  %s --log-seviyesi sessiz --log-dosya yok configs/ornek.txt\n", program_adi);
+    printf("  %s -v 0 -c logs/deney3.csv configs/deney3.txt\n", program_adi);
 }
 
 /* Tampon dizisinde ada göre arama yapar; bulunamazsa NULL döndürür */
@@ -154,6 +157,7 @@ int main(int argc, char *argv[]) {
     bool dosya_verildi = false;
     LogSeviyesi log_seviyesi = LOG_SEVIYE_NORMAL;
     const char *log_dosya_yolu = NULL;
+    const char *csv_dosya_yolu = NULL;
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
@@ -179,6 +183,14 @@ int main(int argc, char *argv[]) {
                 return 1;
             }
             log_dosya_yolu = argv[++i];
+            continue;
+        }
+        if (strcmp(argv[i], "-c") == 0 || strcmp(argv[i], "--csv") == 0) {
+            if (i + 1 >= argc) {
+                fprintf(stderr, "Hata: '%s' seçeneği bir dosya yolu gerektirir.\n", argv[i]);
+                return 1;
+            }
+            csv_dosya_yolu = argv[++i];
             continue;
         }
         if (argv[i][0] == '-') {
@@ -241,6 +253,27 @@ int main(int argc, char *argv[]) {
         acilan_tampon++;
     }
 
+    /* Deney 3 (kilit_testi:1) için kesilebilir kaynak kilitlerini oluştur */
+    KaynakKilidi kaynak_kilitleri[MAKS_TAMPON];
+    size_t acilan_kilit = 0;
+    if (yap.kilit_testi_etkin) {
+        for (size_t i = 0; i < yap.tampon_sayisi; i++) {
+            if (!kaynak_kilidi_baslat(&kaynak_kilitleri[i], (int)i, yap.tamponlar[i].ad)) {
+                fprintf(stderr, "Hata: '%s' kaynak kilidi başlatılamadı.\n", yap.tamponlar[i].ad);
+                for (size_t j = 0; j < acilan_kilit; j++) {
+                    kaynak_kilidi_yok_et(&kaynak_kilitleri[j]);
+                }
+                for (size_t j = 0; j < acilan_tampon; j++) {
+                    tampon_yok_et(&tamponlar[j]);
+                }
+                izleme_kapat(&izleme);
+                logger_kapat(&logger);
+                return 1;
+            }
+            acilan_kilit++;
+        }
+    }
+
     atomic_bool kapanis_istendi;
     atomic_init(&kapanis_istendi, false);
 
@@ -256,6 +289,11 @@ int main(int argc, char *argv[]) {
     logger_yaz(&logger, LOG_TUR_BILGI, "SISTEM",
                "Simülasyon başlatılıyor (süre: %d sn, tampon: %zu, iş parçacığı: %zu).",
                yap.calisma_suresi_sn, yap.tampon_sayisi, yap.is_parcacigi_sayisi);
+
+    long baslangic_ms = monotonik_simdi_ms();
+    uint64_t olcum_baslangic_ns = monotonik_simdi_ns();
+    struct rusage cpu_baslangic;
+    metrik_cpu_al(&cpu_baslangic);
 
     size_t olusturulan_ip = 0;
     bool baslatma_hatasi = false;
@@ -278,6 +316,22 @@ int main(int argc, char *argv[]) {
             gorev->cikti = tampon_bul_ptr(tamponlar, yap.tampon_sayisi, bilgi->cikti_tampon);
         }
 
+        /*
+         * kilit_testi:1 ise ilk iki tamponun kilitleri iş parçacığının birincil
+         * tamponuna göre zıt sırada atanır (A->B veya B->A).
+         */
+        if (yap.kilit_testi_etkin && acilan_kilit >= 2) {
+            SinirliTampon *birincil = (gorev->cikti != NULL) ? gorev->cikti : gorev->girdi;
+            gorev->kilit_testi_etkin = true;
+            if (birincil != NULL && birincil->indeks == 0) {
+                gorev->ilk_kilit = &kaynak_kilitleri[0];
+                gorev->ikinci_kilit = &kaynak_kilitleri[1];
+            } else {
+                gorev->ilk_kilit = &kaynak_kilitleri[1];
+                gorev->ikinci_kilit = &kaynak_kilitleri[0];
+            }
+        }
+
         void *(*islev)(void *) = NULL;
         if (bilgi->tur == TUR_URETICI) {
             islev = uretici_calistir;
@@ -296,8 +350,25 @@ int main(int argc, char *argv[]) {
         olusturulan_ip++;
     }
 
+    KilitlenmeIzleyici ki;
+    bool izleyici_hazir = false;
     if (!baslatma_hatasi) {
-        long baslangic_ms = monotonik_simdi_ms();
+        izleyici_hazir = kilitlenme_izleyici_baslat(
+            &ki,
+            &yap,
+            &izleme,
+            tamponlar,
+            acilan_tampon,
+            yap.kilit_testi_etkin ? kaynak_kilitleri : NULL,
+            &logger,
+            yap.kurtarma_etkin,
+            VARSAYILAN_TARAMA_MS);
+
+        if (!izleyici_hazir) {
+            logger_yaz(&logger, LOG_TUR_UYARI, "SISTEM",
+                       "Kilitlenme izleyicisi başlatılamadı; tespit devre dışı.");
+        }
+
         long hedef_sure_ms = (long)yap.calisma_suresi_sn * 1000L;
 
         while (!g_kesme_alindi) {
@@ -319,10 +390,18 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    /* Önce ortak bayrağı kaldır, sonra tüm tamponlarda bekleyenleri uyandır */
+    /* Önce izleyiciyi durdur ki kapanış sırasında sahte kilitlenme üretmesin */
+    if (izleyici_hazir) {
+        kilitlenme_izleyici_durdur(&ki);
+    }
+
+    /* Ortak kapanış bayrağını kaldır, ardından tüm tampon ve kilitleri uyandır */
     atomic_store(&kapanis_istendi, true);
     for (size_t i = 0; i < acilan_tampon; i++) {
         tampon_kapatma_uyandir(&tamponlar[i]);
+    }
+    for (size_t i = 0; i < acilan_kilit; i++) {
+        sync_kaynak_kilit_kapatma_uyandir(&kaynak_kilitleri[i]);
     }
 
     /* Başlatılan tüm iş parçacıklarını bekle */
@@ -330,19 +409,61 @@ int main(int argc, char *argv[]) {
         pthread_join(tidler[i], NULL);
     }
 
+    uint64_t olcum_bitis_ns = monotonik_simdi_ns();
+    struct rusage cpu_bitis;
+    metrik_cpu_al(&cpu_bitis);
+
     logger_yaz(&logger, LOG_TUR_BILGI, "SISTEM",
                "Tüm iş parçacıkları (%zu) temiz biçimde sonlandı.", olusturulan_ip);
 
     bool tutarli = true;
+    bool csv_ok = true;
     if (!baslatma_hatasi) {
         tutarli = ozet_yazdir_ve_dogrula(&yap, tamponlar, gorevler);
+
+        /*
+         * Her iki tabloda kilitlenme sıklığının aynı süre tabanıyla
+         * hesaplanması için önce metrikler (olcum_bitis_ns - olcum_baslangic_ns)
+         * hesaplanır ve aynı sure_sn kilitlenme özetine aktarılır.
+         */
+        PerformansMetrikleri metrikler;
+        metrikleri_hesapla(&metrikler,
+                           &yap,
+                           tamponlar,
+                           gorevler,
+                           &izleme,
+                           izleyici_hazir ? &ki : NULL,
+                           izleyici_hazir,
+                           olcum_baslangic_ns,
+                           olcum_bitis_ns,
+                           &cpu_baslangic,
+                           &cpu_bitis);
+
+        if (izleyici_hazir) {
+            kilitlenme_ozeti_yazdir(&ki, metrikler.sure_sn);
+        }
+
+        metrikleri_yazdir(&metrikler);
+
+        if (csv_dosya_yolu != NULL) {
+            if (metrikleri_csv_yaz(&metrikler, csv_dosya_yolu,
+                                   hata_mesaji, sizeof(hata_mesaji))) {
+                printf("\nMetrikler CSV dosyasına kaydedildi: %s\n", csv_dosya_yolu);
+            } else {
+                fprintf(stderr, "Hata: %s\n", hata_mesaji);
+                csv_ok = false;
+            }
+        }
     }
 
+    for (size_t i = 0; i < acilan_kilit; i++) {
+        kaynak_kilidi_yok_et(&kaynak_kilitleri[i]);
+    }
     for (size_t i = 0; i < acilan_tampon; i++) {
         tampon_yok_et(&tamponlar[i]);
     }
     izleme_kapat(&izleme);
     logger_kapat(&logger);
 
-    return (!baslatma_hatasi && tutarli) ? 0 : 1;
+    return (!baslatma_hatasi && tutarli && csv_ok) ? 0 : 1;
 }

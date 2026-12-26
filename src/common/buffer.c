@@ -35,7 +35,16 @@ bool tampon_baslat(SinirliTampon *tampon,
         return false;
     }
 
+    tampon->ekleme_zamanlari_ns = (uint64_t *)calloc((size_t)kapasite, sizeof(uint64_t));
+    if (tampon->ekleme_zamanlari_ns == NULL) {
+        free(tampon->veriler);
+        tampon->veriler = NULL;
+        return false;
+    }
+
     if (pthread_mutex_init(&tampon->kilit, NULL) != 0) {
+        free(tampon->ekleme_zamanlari_ns);
+        tampon->ekleme_zamanlari_ns = NULL;
         free(tampon->veriler);
         tampon->veriler = NULL;
         return false;
@@ -43,6 +52,8 @@ bool tampon_baslat(SinirliTampon *tampon,
 
     if (pthread_cond_init(&tampon->dolu_degil, NULL) != 0) {
         pthread_mutex_destroy(&tampon->kilit);
+        free(tampon->ekleme_zamanlari_ns);
+        tampon->ekleme_zamanlari_ns = NULL;
         free(tampon->veriler);
         tampon->veriler = NULL;
         return false;
@@ -51,6 +62,8 @@ bool tampon_baslat(SinirliTampon *tampon,
     if (pthread_cond_init(&tampon->bos_degil, NULL) != 0) {
         pthread_cond_destroy(&tampon->dolu_degil);
         pthread_mutex_destroy(&tampon->kilit);
+        free(tampon->ekleme_zamanlari_ns);
+        tampon->ekleme_zamanlari_ns = NULL;
         free(tampon->veriler);
         tampon->veriler = NULL;
         return false;
@@ -69,6 +82,8 @@ void tampon_yok_et(SinirliTampon *tampon) {
     pthread_cond_destroy(&tampon->dolu_degil);
     pthread_mutex_destroy(&tampon->kilit);
 
+    free(tampon->ekleme_zamanlari_ns);
+    tampon->ekleme_zamanlari_ns = NULL;
     free(tampon->veriler);
     tampon->veriler = NULL;
     tampon->hazir = false;
@@ -107,6 +122,21 @@ int tampon_mevcut_sayi(SinirliTampon *tampon) {
     return sayi;
 }
 
+bool tampon_goruntusu_al(SinirliTampon *tampon, TamponGoruntusu *goruntu) {
+    if (tampon == NULL || !tampon->hazir || goruntu == NULL) {
+        return false;
+    }
+
+    sync_kilit_al(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+    goruntu->eleman_sayisi = tampon->eleman_sayisi;
+    goruntu->kapasite = tampon->kapasite;
+    goruntu->toplam_eklenen = tampon->toplam_eklenen;
+    goruntu->toplam_cikarilan = tampon->toplam_cikarilan;
+    goruntu->kapaniyor = tampon->kapaniyor;
+    sync_kilit_birak(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+    return true;
+}
+
 bool tampon_ekle(SinirliTampon *tampon,
                  IzlemeYoneticisi *izleme,
                  int ip_indeks,
@@ -123,10 +153,15 @@ bool tampon_ekle(SinirliTampon *tampon,
         logger_yaz(logger, LOG_TUR_BEKLE, ip_id,
                    "İş parçacığı %s, %s tamponu dolu olduğu için bekliyor (%d/%d).",
                    ip_id, tampon->ad, tampon->eleman_sayisi, tampon->kapasite);
+        /*
+         * Beklemeye girerken toplam_cikarilan değerini kaydet.
+         * İzleyici, bu değer arttıysa sinyalin yolda olduğunu anlar.
+         */
         sync_kosul_bekle(izleme, ip_indeks,
                          &tampon->dolu_degil, &tampon->kilit,
                          tampon->indeks, tampon->ad,
-                         BEKLEME_DOLU_TAMPON);
+                         BEKLEME_DOLU_TAMPON,
+                         tampon->toplam_cikarilan);
     }
 
     if (tampon->kapaniyor) {
@@ -134,8 +169,9 @@ bool tampon_ekle(SinirliTampon *tampon,
         return false;
     }
 
-    /* Dairesel FIFO ekleme */
+    /* Dairesel FIFO ekleme ve bekleme ölçümü için zaman damgası */
     tampon->veriler[tampon->yazma_indeks] = veri;
+    tampon->ekleme_zamanlari_ns[tampon->yazma_indeks] = monotonik_simdi_ns();
     tampon->yazma_indeks = (tampon->yazma_indeks + 1) % tampon->kapasite;
     tampon->eleman_sayisi++;
     tampon->toplam_eklenen++;
@@ -147,6 +183,37 @@ bool tampon_ekle(SinirliTampon *tampon,
 
     sync_sinyal_gonder(&tampon->bos_degil);
     sync_kilit_birak(izleme, ip_indeks, &tampon->kilit, tampon->indeks, tampon->ad);
+    return true;
+}
+
+bool tampon_ekle_dene(SinirliTampon *tampon,
+                      const char *ip_id,
+                      Logger *logger,
+                      int veri) {
+    if (tampon == NULL || !tampon->hazir) {
+        return false;
+    }
+
+    /* İç tampon kilidi kısa sürelidir; dış KaynakKilidi takibi bozulmaz */
+    sync_kilit_al(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+
+    if (tampon->kapaniyor || tampon_dolu_ic(tampon)) {
+        sync_kilit_birak(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+        return false;
+    }
+
+    tampon->veriler[tampon->yazma_indeks] = veri;
+    tampon->ekleme_zamanlari_ns[tampon->yazma_indeks] = monotonik_simdi_ns();
+    tampon->yazma_indeks = (tampon->yazma_indeks + 1) % tampon->kapasite;
+    tampon->eleman_sayisi++;
+    tampon->toplam_eklenen++;
+
+    logger_yaz(logger, LOG_TUR_URET, ip_id,
+               "Öğe üretildi: %d -> %s (doluluk: %d/%d).",
+               veri, tampon->ad, tampon->eleman_sayisi, tampon->kapasite);
+
+    sync_sinyal_gonder(&tampon->bos_degil);
+    sync_kilit_birak(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
     return true;
 }
 
@@ -166,10 +233,15 @@ bool tampon_cikar(SinirliTampon *tampon,
         logger_yaz(logger, LOG_TUR_BEKLE, ip_id,
                    "İş parçacığı %s, %s tamponu boş olduğu için bekliyor (0/%d).",
                    ip_id, tampon->ad, tampon->kapasite);
+        /*
+         * Beklemeye girerken toplam_eklenen değerini kaydet.
+         * İzleyici, bu değer arttıysa sinyalin yolda olduğunu anlar.
+         */
         sync_kosul_bekle(izleme, ip_indeks,
                          &tampon->bos_degil, &tampon->kilit,
                          tampon->indeks, tampon->ad,
-                         BEKLEME_BOS_TAMPON);
+                         BEKLEME_BOS_TAMPON,
+                         tampon->toplam_eklenen);
     }
 
     if (tampon->kapaniyor) {
@@ -177,7 +249,13 @@ bool tampon_cikar(SinirliTampon *tampon,
         return false;
     }
 
-    /* Dairesel FIFO çıkarma */
+    /* Dairesel FIFO çıkarma ve öğenin tamponda kaldığı süreyi ölç */
+    uint64_t simdi_ns = monotonik_simdi_ns();
+    uint64_t eklenme_ns = tampon->ekleme_zamanlari_ns[tampon->okuma_indeks];
+    if (eklenme_ns > 0 && simdi_ns >= eklenme_ns) {
+        tampon->toplam_oge_bekleme_ns += (simdi_ns - eklenme_ns);
+        tampon->oge_bekleme_sayisi++;
+    }
     *veri = tampon->veriler[tampon->okuma_indeks];
     tampon->okuma_indeks = (tampon->okuma_indeks + 1) % tampon->kapasite;
     tampon->eleman_sayisi--;
@@ -189,6 +267,41 @@ bool tampon_cikar(SinirliTampon *tampon,
 
     sync_sinyal_gonder(&tampon->dolu_degil);
     sync_kilit_birak(izleme, ip_indeks, &tampon->kilit, tampon->indeks, tampon->ad);
+    return true;
+}
+
+bool tampon_cikar_dene(SinirliTampon *tampon,
+                       const char *ip_id,
+                       Logger *logger,
+                       int *veri) {
+    if (tampon == NULL || !tampon->hazir || veri == NULL) {
+        return false;
+    }
+
+    sync_kilit_al(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+
+    if (tampon->kapaniyor || tampon_bos_ic(tampon)) {
+        sync_kilit_birak(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
+        return false;
+    }
+
+    uint64_t simdi_ns = monotonik_simdi_ns();
+    uint64_t eklenme_ns = tampon->ekleme_zamanlari_ns[tampon->okuma_indeks];
+    if (eklenme_ns > 0 && simdi_ns >= eklenme_ns) {
+        tampon->toplam_oge_bekleme_ns += (simdi_ns - eklenme_ns);
+        tampon->oge_bekleme_sayisi++;
+    }
+    *veri = tampon->veriler[tampon->okuma_indeks];
+    tampon->okuma_indeks = (tampon->okuma_indeks + 1) % tampon->kapasite;
+    tampon->eleman_sayisi--;
+    tampon->toplam_cikarilan++;
+
+    logger_yaz(logger, LOG_TUR_TUKET, ip_id,
+               "Öğe tüketildi: %d <- %s (doluluk: %d/%d).",
+               *veri, tampon->ad, tampon->eleman_sayisi, tampon->kapasite);
+
+    sync_sinyal_gonder(&tampon->dolu_degil);
+    sync_kilit_birak(NULL, -1, &tampon->kilit, tampon->indeks, tampon->ad);
     return true;
 }
 

@@ -8,7 +8,7 @@
 
 /* Komut satırından seçilebilen ayrıntı seviyeleri */
 typedef enum {
-    LOG_SEVIYE_SESSIZ = 0,   /* Yalnızca sistem mesajları, uyarı ve hatalar */
+    LOG_SEVIYE_SESSIZ = 0,   /* Yalnızca sistem mesajları, uyarı, hata ve deadlock */
     LOG_SEVIYE_NORMAL = 1,   /* Üretme, tüketme ve tamponda bekleme olayları */
     LOG_SEVIYE_DETAY  = 2    /* Normal + tüm kilit alma/bırakma ve uyanma izi */
 } LogSeviyesi;
@@ -18,6 +18,7 @@ typedef enum {
     LOG_TUR_BILGI = 0,
     LOG_TUR_UYARI,
     LOG_TUR_HATA,
+    LOG_TUR_DEADLOCK,
     LOG_TUR_URET,
     LOG_TUR_TUKET,
     LOG_TUR_BEKLE,

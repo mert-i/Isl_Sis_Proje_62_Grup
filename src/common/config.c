@@ -76,10 +76,12 @@ static bool tampon_satiri_ayristir(char *satir,
         return false;
     }
 
-    if (strcmp(ad, "t") == 0) {
+    if (strcmp(ad, "t") == 0 ||
+        strcmp(ad, "kilit_testi") == 0 ||
+        strcmp(ad, "kurtarma") == 0) {
         snprintf(hata_mesaji, hata_boyut,
-                 "Satır %d: 't' adı çalışma süresi için ayrılmıştır, tampon adı olamaz.",
-                 satir_no);
+                 "Satır %d: '%s' adı yapılandırma anahtarı için ayrılmıştır, tampon adı olamaz.",
+                 satir_no, ad);
         return false;
     }
 
@@ -134,10 +136,12 @@ static bool is_parcacigi_ekle(Yapilandirma *yap,
         return false;
     }
 
-    if (strcmp(id, "t") == 0) {
+    if (strcmp(id, "t") == 0 ||
+        strcmp(id, "kilit_testi") == 0 ||
+        strcmp(id, "kurtarma") == 0) {
         snprintf(hata_mesaji, hata_boyut,
-                 "Satır %d: 't' adı çalışma süresi için ayrılmıştır, iş parçacığı kimliği olamaz.",
-                 satir_no);
+                 "Satır %d: '%s' adı yapılandırma anahtarı için ayrılmıştır, iş parçacığı kimliği olamaz.",
+                 satir_no, id);
         return false;
     }
 
@@ -323,6 +327,50 @@ static bool iki_nokta_satiri_ayristir(char *satir,
     char *sol = kenar_bosluk_temizle(satir);
     char *sag = kenar_bosluk_temizle(ayrac + 1);
 
+    /* İsteğe bağlı kilit testi anahtarı: kilit_testi:0 veya kilit_testi:1 */
+    if (strcmp(sol, "kilit_testi") == 0) {
+        if (yap->kilit_testi_verildi) {
+            snprintf(hata_mesaji, hata_boyut,
+                     "Satır %d: 'kilit_testi:' birden fazla kez tanımlanmış.",
+                     satir_no);
+            return false;
+        }
+        if (strcmp(sag, "0") == 0) {
+            yap->kilit_testi_etkin = false;
+        } else if (strcmp(sag, "1") == 0) {
+            yap->kilit_testi_etkin = true;
+        } else {
+            snprintf(hata_mesaji, hata_boyut,
+                     "Satır %d: 'kilit_testi' için geçersiz değer '%s' (0 veya 1 olmalı).",
+                     satir_no, sag);
+            return false;
+        }
+        yap->kilit_testi_verildi = true;
+        return true;
+    }
+
+    /* İsteğe bağlı kurtarma anahtarı: kurtarma:0 veya kurtarma:1 */
+    if (strcmp(sol, "kurtarma") == 0) {
+        if (yap->kurtarma_verildi) {
+            snprintf(hata_mesaji, hata_boyut,
+                     "Satır %d: 'kurtarma:' birden fazla kez tanımlanmış.",
+                     satir_no);
+            return false;
+        }
+        if (strcmp(sag, "0") == 0) {
+            yap->kurtarma_etkin = false;
+        } else if (strcmp(sag, "1") == 0) {
+            yap->kurtarma_etkin = true;
+        } else {
+            snprintf(hata_mesaji, hata_boyut,
+                     "Satır %d: 'kurtarma' için geçersiz değer '%s' (0 veya 1 olmalı).",
+                     satir_no, sag);
+            return false;
+        }
+        yap->kurtarma_verildi = true;
+        return true;
+    }
+
     int deger = 0;
     if (!pozitif_tamsayi_ayristir(sag, &deger)) {
         snprintf(hata_mesaji, hata_boyut,
@@ -493,6 +541,12 @@ bool yapilandirma_yukle(const char *dosya_yolu,
         return false;
     }
 
+    if (yap->kilit_testi_etkin && yap->tampon_sayisi < 2) {
+        snprintf(hata_mesaji, hata_boyut,
+                 "'kilit_testi:1' için en az 2 tampon (ör. A ve B) tanımlanmalıdır.");
+        return false;
+    }
+
     /* Zamanlama kayıtlarını ilgili iş parçacıklarına uygula */
     for (size_t i = 0; i < zamanlama_sayisi; i++) {
         const ZamanlamaKaydi *kayit = &zamanlamalar[i];
@@ -555,7 +609,14 @@ void yapilandirma_yazdir(const Yapilandirma *yap) {
     size_t ara_sayisi = 0;
 
     printf("=== Yapılandırma Özeti ===\n");
-    printf("Çalışma süresi: %d saniye\n\n", yap->calisma_suresi_sn);
+    printf("Çalışma süresi: %d saniye\n", yap->calisma_suresi_sn);
+    if (yap->kilit_testi_verildi || yap->kilit_testi_etkin) {
+        printf("Kilit testi (zıt sıra): %s\n", yap->kilit_testi_etkin ? "etkin" : "kapalı");
+    }
+    if (yap->kurtarma_verildi || yap->kurtarma_etkin) {
+        printf("Otomatik kurtarma: %s\n", yap->kurtarma_etkin ? "etkin" : "kapalı");
+    }
+    printf("\n");
 
     printf("Tamponlar (%zu):\n", yap->tampon_sayisi);
     for (size_t i = 0; i < yap->tampon_sayisi; i++) {

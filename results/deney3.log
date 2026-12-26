@@ -1,0 +1,39 @@
+[17:51:31.600] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 60 sn, tampon: 2, iş parçacığı: 9).
+[17:51:31.601] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms, kilit testi etkin).
+[17:51:31.601] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms, kilit testi etkin).
+[17:51:31.601] [P3    ] [BILGI   ] Üretici başlatıldı (-> B, aralık: 10 ms, kilit testi etkin).
+[17:51:31.602] [P4    ] [BILGI   ] Üretici başlatıldı (-> B, aralık: 10 ms, kilit testi etkin).
+[17:51:31.602] [C1    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C2    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C5    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C3    ] [BILGI   ] Tüketici başlatıldı (B ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C4    ] [BILGI   ] Tüketici başlatıldı (B ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:51:31.658] [IZLEYICI] [DEADLOCK] === KİLİTLENME TESPİT EDİLDİ (#1) ===
+[17:51:31.661] [IZLEYICI] [DEADLOCK] Tür: Döngüsel kaynak kilidi beklemesi (Wait-for Graph DFS)
+[17:51:31.663] [IZLEYICI] [DEADLOCK] Döngü: C1 --(bekler: B)--> C3 --(bekler: A)--> C1
+[17:51:31.664] [IZLEYICI] [DEADLOCK] Bloke olan iş parçacıkları (9/9):
+[17:51:31.666] [IZLEYICI] [DEADLOCK]   - P1 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (46 ms)
+[17:51:31.668] [IZLEYICI] [DEADLOCK]   - P2 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (46 ms)
+[17:51:31.669] [IZLEYICI] [DEADLOCK]   - P3 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (45 ms)
+[17:51:31.671] [IZLEYICI] [DEADLOCK]   - P4 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (44 ms)
+[17:51:31.673] [IZLEYICI] [DEADLOCK]   - C1 | durum: Kilit Bekliyor | tuttuğu: [A] | beklediği: B (52 ms)
+[17:51:31.674] [IZLEYICI] [DEADLOCK]   - C2 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (53 ms)
+[17:51:31.676] [IZLEYICI] [DEADLOCK]   - C5 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (53 ms)
+[17:51:31.677] [IZLEYICI] [DEADLOCK]   - C3 | durum: Kilit Bekliyor | tuttuğu: [B] | beklediği: A (50 ms)
+[17:51:31.679] [IZLEYICI] [DEADLOCK]   - C4 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (51 ms)
+[17:51:31.681] [IZLEYICI] [DEADLOCK] Kaynak çekişmesi (contention):
+[17:51:31.682] [IZLEYICI] [DEADLOCK]   - Kaynak A (doluluk: 0/5) | tutan (1): [C1] | bekleyen (5): [P1, P2, C2, C5, C3]
+[17:51:31.684] [IZLEYICI] [DEADLOCK]   - Kaynak B (doluluk: 0/5) | tutan (1): [C3] | bekleyen (4): [P3, P4, C1, C4]
+[17:52:31.602] [SISTEM] [BILGI   ] Çalışma süresi (60 sn) doldu; temiz kapanış başlatılıyor.
+[17:52:31.603] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 1189, tespit: 1).
+[17:52:31.605] [P4    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C1    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [C4    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [C2    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C5    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C3    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P3    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.614] [SISTEM] [BILGI   ] Tüm iş parçacıkları (9) temiz biçimde sonlandı.

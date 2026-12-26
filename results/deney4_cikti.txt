@@ -1,0 +1,135 @@
+=== Yapılandırma Özeti ===
+Çalışma süresi: 60 saniye
+
+Tamponlar (1):
+  - A [boyut: 5]
+
+İş Parçacıkları (14):
+  - P1     | Üretici         | -> A | aralık: 50 ms
+  - P2     | Üretici         | -> A | aralık: 50 ms
+  - P3     | Üretici         | -> A | aralık: 50 ms
+  - P4     | Üretici         | -> A | aralık: 50 ms
+  - C1     | Tüketici        | A -> | aralık: 10 ms
+  - C2     | Tüketici        | A -> | aralık: 10 ms
+  - C3     | Tüketici        | A -> | aralık: 10 ms
+  - C4     | Tüketici        | A -> | aralık: 10 ms
+  - C5     | Tüketici        | A -> | aralık: 10 ms
+  - C6     | Tüketici        | A -> | aralık: 10 ms
+  - C7     | Tüketici        | A -> | aralık: 10 ms
+  - C8     | Tüketici        | A -> | aralık: 10 ms
+  - C9     | Tüketici        | A -> | aralık: 10 ms
+  - C10    | Tüketici        | A -> | aralık: 10 ms
+
+Dağılım: 4 üretici, 10 tüketici, 0 tüketici-üretici
+
+Log seviyesi: sessiz (0)
+Log dosyası: results/deney4.log
+
+[17:53:31.828] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 60 sn, tampon: 1, iş parçacığı: 14).
+[17:53:31.829] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 50 ms).
+[17:53:31.829] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 50 ms).
+[17:53:31.829] [P3    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 50 ms).
+[17:53:31.829] [P4    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 50 ms).
+[17:53:31.829] [C1    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.829] [C2    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C3    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C4    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C5    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C6    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C7    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C8    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C9    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.830] [C10   ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:53:31.831] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:54:31.828] [SISTEM] [BILGI   ] Çalışma süresi (60 sn) doldu; temiz kapanış başlatılıyor.
+[17:54:31.831] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 1188, tespit: 0).
+[17:54:31.834] [C10   ] [BILGI   ] Tüketici sonlandı (tüketilen: 474).
+[17:54:31.834] [C3    ] [BILGI   ] Tüketici sonlandı (tüketilen: 473).
+[17:54:31.834] [C2    ] [BILGI   ] Tüketici sonlandı (tüketilen: 475).
+[17:54:31.834] [C1    ] [BILGI   ] Tüketici sonlandı (tüketilen: 475).
+[17:54:31.834] [C7    ] [BILGI   ] Tüketici sonlandı (tüketilen: 477).
+[17:54:31.834] [C4    ] [BILGI   ] Tüketici sonlandı (tüketilen: 475).
+[17:54:31.834] [C5    ] [BILGI   ] Tüketici sonlandı (tüketilen: 472).
+[17:54:31.834] [C9    ] [BILGI   ] Tüketici sonlandı (tüketilen: 475).
+[17:54:31.834] [C6    ] [BILGI   ] Tüketici sonlandı (tüketilen: 477).
+[17:54:31.834] [C8    ] [BILGI   ] Tüketici sonlandı (tüketilen: 475).
+[17:54:31.835] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 1187).
+[17:54:31.836] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 1187).
+[17:54:31.836] [P4    ] [BILGI   ] Üretici sonlandı (üretilen: 1187).
+[17:54:31.836] [P3    ] [BILGI   ] Üretici sonlandı (üretilen: 1187).
+[17:54:31.849] [SISTEM] [BILGI   ] Tüm iş parçacıkları (14) temiz biçimde sonlandı.
+
+=== Simülasyon Özeti ===
+İş Parçacığı İstatistikleri:
+  Kimlik | Tür             |  Üretilen | Tüketilen | Elde Kalan
+  -------+------------------+------------+------------+-----------
+  P1     | Üretici         |       1187 |          0 |          0
+  P2     | Üretici         |       1187 |          0 |          0
+  P3     | Üretici         |       1187 |          0 |          0
+  P4     | Üretici         |       1187 |          0 |          0
+  C1     | Tüketici        |          0 |        475 |          0
+  C2     | Tüketici        |          0 |        475 |          0
+  C3     | Tüketici        |          0 |        473 |          0
+  C4     | Tüketici        |          0 |        475 |          0
+  C5     | Tüketici        |          0 |        472 |          0
+  C6     | Tüketici        |          0 |        477 |          0
+  C7     | Tüketici        |          0 |        477 |          0
+  C8     | Tüketici        |          0 |        475 |          0
+  C9     | Tüketici        |          0 |        475 |          0
+  C10    | Tüketici        |          0 |        474 |          0
+
+Tampon İstatistikleri:
+  Tampon | Kapasite |    Eklenen | Çıkarılan |      Kalan | Durum
+  -------+----------+------------+------------+------------+--------
+  A      |        5 |       4748 |       4748 |          0 | TUTARLI
+
+Tutarlılık Kontrolü:
+  Toplam üretilen (P + R)             : 4748
+  Toplam tüketilen (C + R) + kalan    : 4748 (4748 + 0)
+  Saf üretilen (P)                    : 4748
+  Saf tüketilen (C) + tampon + elde   : 4748 (4748 + 0 + 0)
+  Sonuç: TUTARLI (kayıp/çift öğe yok)
+
+Kilitlenme (Deadlock) Analizi:
+  Toplam tarama sayısı                : 1188
+  Döngüsel kilit kilitlenmesi         : 0
+  Tampon bekleme kilitlenmesi         : 0
+  Toplam benzersiz kilitlenme         : 0
+  Kilitlenme sıklığı (olay/dk)        : 0.00
+  Otomatik kurtarma (kurban) sayısı   : 0
+  En yüksek eşzamanlı bloke iş parç.  : 12
+
+=== Performans Metrikleri (CLOCK_MONOTONIC / getrusage) ===
+Ölçüm süresi                        : 60.020 sn
+Toplam verim (tüm tampon çıkışları) : 79.11 öğe/sn (4748 öğe)
+Saf tüketici verimi                 : 79.11 öğe/sn (4748 öğe)
+Ort. öğenin tamponda kalış süresi   : 0.195 ms
+Ort. işlem başı bekleme süresi      : 58.014 ms (uyku hariç)
+Toplam bloke süreleri (ms)          : kilit=208.441 | dolu=0.000 | boş=550691.646 | toplam=550900.087
+Kilitlenme                          : 0 olay (0.00 olay/dk) [döngü=0, tampon=0, kurtarma=0]
+CPU kullanımı (getrusage)           : 1.209 sn (user=0.277, sys=0.932) | %2.01
+
+Tampon Bazlı Metrikler:
+  Tampon | Kapasite | Tüketilen | Verim(ö/sn) |  Ort.Kuyruk(ms)
+  -------+----------+------------+--------------+----------------
+  A      |        5 |       4748 |        79.11 |           0.195
+
+İş Parçacığı Bloke ve Bekleme Süreleri (ms, uyku hariç):
+  Kimlik | Tür             |      Kilit |       Dolu |       Boş |     Toplam | İşlemBaşıOrt
+  -------+------------------+------------+------------+------------+------------+-------------
+  P1     | Üretici         |     49.638 |      0.000 |      0.000 |     49.638 |        0.042
+  P2     | Üretici         |     42.338 |      0.000 |      0.000 |     42.338 |        0.036
+  P3     | Üretici         |     44.359 |      0.000 |      0.000 |     44.359 |        0.037
+  P4     | Üretici         |     47.528 |      0.000 |      0.000 |     47.528 |        0.040
+  C1     | Tüketici        |      1.763 |      0.000 |  55062.667 |  55064.430 |      115.925
+  C2     | Tüketici        |      1.689 |      0.000 |  55070.682 |  55072.371 |      115.942
+  C3     | Tüketici        |      2.380 |      0.000 |  55090.670 |  55093.050 |      116.476
+  C4     | Tüketici        |      2.722 |      0.000 |  55068.008 |  55070.730 |      115.938
+  C5     | Tüketici        |      2.747 |      0.000 |  55099.234 |  55101.981 |      116.741
+  C6     | Tüketici        |      2.903 |      0.000 |  55047.327 |  55050.230 |      115.409
+  C7     | Tüketici        |      1.834 |      0.000 |  55050.951 |  55052.785 |      115.415
+  C8     | Tüketici        |      2.414 |      0.000 |  55062.735 |  55065.149 |      115.927
+  C9     | Tüketici        |      2.565 |      0.000 |  55074.371 |  55076.937 |      115.951
+  C10    | Tüketici        |      3.561 |      0.000 |  55065.001 |  55068.562 |      116.178
+
+Metrikler CSV dosyasına kaydedildi: results/deney4.csv

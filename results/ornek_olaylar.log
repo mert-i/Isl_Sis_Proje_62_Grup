@@ -1,0 +1,917 @@
+[17:49:28.154] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 1 sn, tampon: 2, iş parçacığı: 6).
+[17:49:28.155] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 2 ms).
+[17:49:28.155] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 3 ms).
+[17:49:28.156] [P3    ] [BILGI   ] Üretici başlatıldı (-> B, aralık: 2 ms).
+[17:49:28.156] [C1    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 2 ms).
+[17:49:28.158] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.158] [C1    ] [BEKLE   ] İş parçacığı C1, A tamponu boş olduğu için bekliyor (0/22).
+[17:49:28.156] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:49:28.156] [C2    ] [BILGI   ] Tüketici başlatıldı (B ->, işlem süresi: 3 ms).
+[17:49:28.156] [C3    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:49:28.159] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.161] [P1    ] [URET    ] Öğe üretildi: 1 -> A (doluluk: 1/22).
+[17:49:28.161] [C1    ] [KILIT   ] İş parçacığı C1, A koşul beklemesinden uyandı (2 ms).
+[17:49:28.162] [C1    ] [TUKET   ] Öğe tüketildi: 1 <- A (doluluk: 0/22).
+[17:49:28.159] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.163] [P3    ] [URET    ] Öğe üretildi: 2 -> B (doluluk: 1/12).
+[17:49:28.163] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.163] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.165] [P2    ] [URET    ] Öğe üretildi: 3 -> A (doluluk: 1/22).
+[17:49:28.165] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.164] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.166] [C2    ] [TUKET   ] Öğe tüketildi: 2 <- B (doluluk: 0/12).
+[17:49:28.164] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.161] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.166] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.169] [C1    ] [TUKET   ] Öğe tüketildi: 3 <- A (doluluk: 0/22).
+[17:49:28.167] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.170] [C3    ] [BEKLE   ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.170] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.171] [P3    ] [URET    ] Öğe üretildi: 5 -> B (doluluk: 1/12).
+[17:49:28.167] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.169] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.169] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.173] [P2    ] [URET    ] Öğe üretildi: 4 -> A (doluluk: 1/22).
+[17:49:28.174] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.171] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.174] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.175] [P1    ] [URET    ] Öğe üretildi: 6 -> A (doluluk: 2/22).
+[17:49:28.176] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.176] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.177] [C1    ] [TUKET   ] Öğe tüketildi: 4 <- A (doluluk: 1/22).
+[17:49:28.178] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.178] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.179] [P2    ] [URET    ] Öğe üretildi: 8 -> A (doluluk: 2/22).
+[17:49:28.171] [C3    ] [KILIT   ] İş parçacığı C3, B koşul beklemesinden uyandı (1 ms).
+[17:49:28.180] [C3    ] [TUKET   ] Öğe tüketildi: 5 <- B (doluluk: 0/12).
+[17:49:28.179] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.181] [P1    ] [URET    ] Öğe üretildi: 9 -> A (doluluk: 3/22).
+[17:49:28.180] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.180] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.183] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.181] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.181] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.184] [C1    ] [TUKET   ] Öğe tüketildi: 6 <- A (doluluk: 2/22).
+[17:49:28.185] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.179] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.183] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.187] [P3    ] [URET    ] Öğe üretildi: 7 -> B (doluluk: 1/12).
+[17:49:28.186] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.188] [P1    ] [URET    ] Öğe üretildi: 10 -> A (doluluk: 3/22).
+[17:49:28.187] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (4 ms).
+[17:49:28.187] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.188] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.188] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.191] [C1    ] [TUKET   ] Öğe tüketildi: 8 <- A (doluluk: 2/22).
+[17:49:28.191] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.191] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.189] [C2    ] [TUKET   ] Öğe tüketildi: 7 <- B (doluluk: 0/12).
+[17:49:28.192] [P2    ] [URET    ] Öğe üretildi: 11 -> A (doluluk: 3/22).
+[17:49:28.193] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.193] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.193] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.193] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.195] [C3    ] [URET    ] Öğe üretildi: 5 -> A (doluluk: 4/22).
+[17:49:28.196] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.194] [P3    ] [URET    ] Öğe üretildi: 12 -> B (doluluk: 1/12).
+[17:49:28.196] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.198] [P1    ] [URET    ] Öğe üretildi: 13 -> A (doluluk: 5/22).
+[17:49:28.197] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.199] [C3    ] [TUKET   ] Öğe tüketildi: 12 <- B (doluluk: 0/12).
+[17:49:28.198] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.198] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.200] [C1    ] [TUKET   ] Öğe tüketildi: 9 <- A (doluluk: 4/22).
+[17:49:28.199] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.199] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.202] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.201] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.201] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.203] [P2    ] [URET    ] Öğe üretildi: 14 -> A (doluluk: 5/22).
+[17:49:28.197] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.204] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.204] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.206] [P1    ] [URET    ] Öğe üretildi: 15 -> A (doluluk: 6/22).
+[17:49:28.206] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.206] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.207] [C1    ] [TUKET   ] Öğe tüketildi: 10 <- A (doluluk: 5/22).
+[17:49:28.208] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.207] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.208] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.209] [P2    ] [URET    ] Öğe üretildi: 17 -> A (doluluk: 6/22).
+[17:49:28.209] [P3    ] [URET    ] Öğe üretildi: 16 -> B (doluluk: 1/12).
+[17:49:28.210] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.211] [P1    ] [URET    ] Öğe üretildi: 18 -> A (doluluk: 7/22).
+[17:49:28.210] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.210] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (7 ms).
+[17:49:28.210] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.211] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.211] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.213] [C1    ] [TUKET   ] Öğe tüketildi: 11 <- A (doluluk: 6/22).
+[17:49:28.212] [C2    ] [TUKET   ] Öğe tüketildi: 16 <- B (doluluk: 0/12).
+[17:49:28.214] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.214] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.215] [C3    ] [URET    ] Öğe üretildi: 12 -> A (doluluk: 7/22).
+[17:49:28.214] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.216] [P3    ] [URET    ] Öğe üretildi: 19 -> B (doluluk: 1/12).
+[17:49:28.217] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.216] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.218] [P1    ] [URET    ] Öğe üretildi: 20 -> A (doluluk: 8/22).
+[17:49:28.216] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.218] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.219] [C3    ] [TUKET   ] Öğe tüketildi: 19 <- B (doluluk: 0/12).
+[17:49:28.218] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.220] [P2    ] [URET    ] Öğe üretildi: 21 -> A (doluluk: 9/22).
+[17:49:28.218] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.219] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.219] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.214] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.220] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.220] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.221] [P3    ] [URET    ] Öğe üretildi: 22 -> B (doluluk: 1/12).
+[17:49:28.223] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.223] [C1    ] [TUKET   ] Öğe tüketildi: 5 <- A (doluluk: 8/22).
+[17:49:28.224] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.224] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.225] [P1    ] [URET    ] Öğe üretildi: 23 -> A (doluluk: 9/22).
+[17:49:28.225] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.225] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.226] [C2    ] [TUKET   ] Öğe tüketildi: 22 <- B (doluluk: 0/12).
+[17:49:28.225] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.228] [P2    ] [URET    ] Öğe üretildi: 24 -> A (doluluk: 10/22).
+[17:49:28.227] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.229] [P3    ] [URET    ] Öğe üretildi: 25 -> B (doluluk: 1/12).
+[17:49:28.228] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.228] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.230] [C1    ] [TUKET   ] Öğe tüketildi: 13 <- A (doluluk: 9/22).
+[17:49:28.229] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.227] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.231] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.231] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.232] [P1    ] [URET    ] Öğe üretildi: 26 -> A (doluluk: 10/22).
+[17:49:28.233] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.233] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.234] [C3    ] [URET    ] Öğe üretildi: 19 -> A (doluluk: 11/22).
+[17:49:28.233] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.234] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.234] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.235] [P2    ] [URET    ] Öğe üretildi: 27 -> A (doluluk: 12/22).
+[17:49:28.234] [P3    ] [URET    ] Öğe üretildi: 28 -> B (doluluk: 2/12).
+[17:49:28.236] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.236] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.237] [C1    ] [TUKET   ] Öğe tüketildi: 14 <- A (doluluk: 11/22).
+[17:49:28.238] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.236] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.238] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.239] [P1    ] [URET    ] Öğe üretildi: 29 -> A (doluluk: 12/22).
+[17:49:28.239] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.236] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.240] [C2    ] [TUKET   ] Öğe tüketildi: 25 <- B (doluluk: 1/12).
+[17:49:28.240] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.241] [P2    ] [URET    ] Öğe üretildi: 30 -> A (doluluk: 13/22).
+[17:49:28.241] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.242] [C3    ] [TUKET   ] Öğe tüketildi: 28 <- B (doluluk: 0/12).
+[17:49:28.242] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.242] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.244] [C1    ] [TUKET   ] Öğe tüketildi: 15 <- A (doluluk: 12/22).
+[17:49:28.243] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.243] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.245] [P3    ] [URET    ] Öğe üretildi: 31 -> B (doluluk: 1/12).
+[17:49:28.246] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.244] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.246] [P1    ] [URET    ] Öğe üretildi: 32 -> A (doluluk: 13/22).
+[17:49:28.244] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.241] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.247] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.247] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.249] [P2    ] [URET    ] Öğe üretildi: 33 -> A (doluluk: 14/22).
+[17:49:28.248] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.250] [P3    ] [URET    ] Öğe üretildi: 34 -> B (doluluk: 2/12).
+[17:49:28.250] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.252] [C1    ] [TUKET   ] Öğe tüketildi: 17 <- A (doluluk: 13/22).
+[17:49:28.251] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.251] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.250] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.252] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.252] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.254] [P1    ] [URET    ] Öğe üretildi: 35 -> A (doluluk: 14/22).
+[17:49:28.253] [C2    ] [TUKET   ] Öğe tüketildi: 31 <- B (doluluk: 1/12).
+[17:49:28.255] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.256] [C3    ] [URET    ] Öğe üretildi: 28 -> A (doluluk: 15/22).
+[17:49:28.255] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.255] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.257] [P3    ] [URET    ] Öğe üretildi: 36 -> B (doluluk: 2/12).
+[17:49:28.256] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.258] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.258] [C3    ] [TUKET   ] Öğe tüketildi: 34 <- B (doluluk: 1/12).
+[17:49:28.259] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.256] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.260] [C1    ] [TUKET   ] Öğe tüketildi: 18 <- A (doluluk: 14/22).
+[17:49:28.258] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.260] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.261] [C2    ] [TUKET   ] Öğe tüketildi: 36 <- B (doluluk: 0/12).
+[17:49:28.262] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.260] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.255] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.260] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.263] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.263] [P2    ] [URET    ] Öğe üretildi: 37 -> A (doluluk: 15/22).
+[17:49:28.265] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.264] [P3    ] [URET    ] Öğe üretildi: 38 -> B (doluluk: 1/12).
+[17:49:28.265] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.266] [P1    ] [URET    ] Öğe üretildi: 39 -> A (doluluk: 16/22).
+[17:49:28.266] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.267] [C2    ] [TUKET   ] Öğe tüketildi: 38 <- B (doluluk: 0/12).
+[17:49:28.268] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.267] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.269] [C1    ] [TUKET   ] Öğe tüketildi: 12 <- A (doluluk: 15/22).
+[17:49:28.267] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.266] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.269] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.269] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.272] [P2    ] [URET    ] Öğe üretildi: 40 -> A (doluluk: 16/22).
+[17:49:28.271] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.273] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.273] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.274] [C3    ] [URET    ] Öğe üretildi: 34 -> A (doluluk: 17/22).
+[17:49:28.275] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.275] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.276] [P1    ] [URET    ] Öğe üretildi: 41 -> A (doluluk: 18/22).
+[17:49:28.273] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.278] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 4 ms).
+[17:49:28.279] [P3    ] [URET    ] Öğe üretildi: 42 -> B (doluluk: 1/12).
+[17:49:28.277] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.277] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.283] [C1    ] [TUKET   ] Öğe tüketildi: 20 <- A (doluluk: 17/22).
+[17:49:28.280] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.285] [C3    ] [TUKET   ] Öğe tüketildi: 42 <- B (doluluk: 0/12).
+[17:49:28.286] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.284] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.288] [P2    ] [URET    ] Öğe üretildi: 43 -> A (doluluk: 18/22).
+[17:49:28.284] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.286] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (7 ms).
+[17:49:28.291] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.289] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.289] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 5 ms).
+[17:49:28.295] [P1    ] [URET    ] Öğe üretildi: 44 -> A (doluluk: 19/22).
+[17:49:28.280] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.296] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.296] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.299] [C1    ] [TUKET   ] Öğe tüketildi: 21 <- A (doluluk: 18/22).
+[17:49:28.300] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.299] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.303] [P3    ] [URET    ] Öğe üretildi: 46 -> B (doluluk: 1/12).
+[17:49:28.304] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.304] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (11 ms).
+[17:49:28.306] [C2    ] [TUKET   ] Öğe tüketildi: 46 <- B (doluluk: 0/12).
+[17:49:28.300] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.308] [P2    ] [URET    ] Öğe üretildi: 45 -> A (doluluk: 19/22).
+[17:49:28.307] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.310] [P3    ] [URET    ] Öğe üretildi: 48 -> B (doluluk: 1/12).
+[17:49:28.312] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.309] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 12 ms).
+[17:49:28.314] [C3    ] [URET    ] Öğe üretildi: 42 -> A (doluluk: 20/22).
+[17:49:28.315] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.307] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.315] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.319] [P3    ] [URET    ] Öğe üretildi: 49 -> B (doluluk: 2/12).
+[17:49:28.315] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 15 ms).
+[17:49:28.321] [P1    ] [URET    ] Öğe üretildi: 47 -> A (doluluk: 21/22).
+[17:49:28.320] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.320] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.324] [C3    ] [TUKET   ] Öğe tüketildi: 48 <- B (doluluk: 1/12).
+[17:49:28.322] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.322] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 18 ms).
+[17:49:28.327] [C1    ] [TUKET   ] Öğe tüketildi: 23 <- A (doluluk: 20/22).
+[17:49:28.325] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.325] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 4 ms).
+[17:49:28.331] [C2    ] [TUKET   ] Öğe tüketildi: 49 <- B (doluluk: 0/12).
+[17:49:28.328] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.328] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.335] [P1    ] [URET    ] Öğe üretildi: 51 -> A (doluluk: 21/22).
+[17:49:28.336] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.332] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 7 ms).
+[17:49:28.338] [P3    ] [URET    ] Öğe üretildi: 50 -> B (doluluk: 1/12).
+[17:49:28.332] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.336] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.342] [C1    ] [TUKET   ] Öğe tüketildi: 24 <- A (doluluk: 20/22).
+[17:49:28.343] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.344] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.345] [C2    ] [TUKET   ] Öğe tüketildi: 50 <- B (doluluk: 0/12).
+[17:49:28.346] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.309] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.343] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.350] [P1    ] [URET    ] Öğe üretildi: 52 -> A (doluluk: 21/22).
+[17:49:28.339] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.351] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.354] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.351] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 10 ms).
+[17:49:28.356] [C3    ] [URET    ] Öğe üretildi: 48 -> A (doluluk: 22/22).
+[17:49:28.355] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.358] [P3    ] [URET    ] Öğe üretildi: 54 -> B (doluluk: 1/12).
+[17:49:28.359] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.357] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.362] [C1    ] [TUKET   ] Öğe tüketildi: 26 <- A (doluluk: 21/22).
+[17:49:28.359] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (4 ms).
+[17:49:28.364] [C2    ] [TUKET   ] Öğe tüketildi: 54 <- B (doluluk: 0/12).
+[17:49:28.351] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.363] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.363] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.369] [P2    ] [URET    ] Öğe üretildi: 53 -> A (doluluk: 22/22).
+[17:49:28.366] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.366] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.373] [P3    ] [URET    ] Öğe üretildi: 55 -> B (doluluk: 1/12).
+[17:49:28.374] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.371] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.376] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.371] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.375] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.380] [C2    ] [TUKET   ] Öğe tüketildi: 55 <- B (doluluk: 0/12).
+[17:49:28.381] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.357] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.381] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.385] [P3    ] [URET    ] Öğe üretildi: 57 -> B (doluluk: 1/12).
+[17:49:28.386] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.378] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.390] [C1    ] [TUKET   ] Öğe tüketildi: 19 <- A (doluluk: 21/22).
+[17:49:28.391] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (13 ms).
+[17:49:28.393] [P1    ] [URET    ] Öğe üretildi: 56 -> A (doluluk: 22/22).
+[17:49:28.394] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.391] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.386] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.397] [C3    ] [TUKET   ] Öğe tüketildi: 57 <- B (doluluk: 0/12).
+[17:49:28.394] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.399] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.398] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 12 ms).
+[17:49:28.402] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.401] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.404] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.403] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 13 ms).
+[17:49:28.406] [P3    ] [URET    ] Öğe üretildi: 59 -> B (doluluk: 1/12).
+[17:49:28.405] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.408] [C1    ] [TUKET   ] Öğe tüketildi: 27 <- A (doluluk: 21/22).
+[17:49:28.407] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.407] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (4 ms).
+[17:49:28.412] [C2    ] [TUKET   ] Öğe tüketildi: 59 <- B (doluluk: 0/12).
+[17:49:28.410] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.410] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (9 ms).
+[17:49:28.415] [P2    ] [URET    ] Öğe üretildi: 58 -> A (doluluk: 22/22).
+[17:49:28.413] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.413] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.419] [P3    ] [URET    ] Öğe üretildi: 61 -> B (doluluk: 1/12).
+[17:49:28.420] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.416] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.422] [C1    ] [TUKET   ] Öğe tüketildi: 29 <- A (doluluk: 21/22).
+[17:49:28.423] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.421] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.425] [C2    ] [TUKET   ] Öğe tüketildi: 61 <- B (doluluk: 0/12).
+[17:49:28.426] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.423] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (17 ms).
+[17:49:28.429] [P1    ] [URET    ] Öğe üretildi: 60 -> A (doluluk: 22/22).
+[17:49:28.430] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.416] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.398] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.426] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.434] [P3    ] [URET    ] Öğe üretildi: 62 -> B (doluluk: 1/12).
+[17:49:28.430] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.437] [C1    ] [TUKET   ] Öğe tüketildi: 30 <- A (doluluk: 21/22).
+[17:49:28.438] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.436] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.438] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.442] [P1    ] [URET    ] Öğe üretildi: 63 -> A (doluluk: 22/22).
+[17:49:28.436] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.445] [C2    ] [TUKET   ] Öğe tüketildi: 62 <- B (doluluk: 0/12).
+[17:49:28.447] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.443] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.447] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 4 ms).
+[17:49:28.450] [P3    ] [URET    ] Öğe üretildi: 65 -> B (doluluk: 1/12).
+[17:49:28.443] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.453] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.452] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.455] [C2    ] [TUKET   ] Öğe tüketildi: 65 <- B (doluluk: 0/12).
+[17:49:28.457] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.452] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.454] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 12 ms).
+[17:49:28.460] [C1    ] [TUKET   ] Öğe tüketildi: 32 <- A (doluluk: 21/22).
+[17:49:28.461] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.462] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.463] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.464] [P3    ] [URET    ] Öğe üretildi: 67 -> B (doluluk: 1/12).
+[17:49:28.466] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.461] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.461] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 17 ms).
+[17:49:28.469] [C3    ] [URET    ] Öğe üretildi: 57 -> A (doluluk: 22/22).
+[17:49:28.470] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.466] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (2 ms).
+[17:49:28.472] [C2    ] [TUKET   ] Öğe tüketildi: 67 <- B (doluluk: 0/12).
+[17:49:28.470] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 19 ms).
+[17:49:28.475] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.474] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.477] [P3    ] [URET    ] Öğe üretildi: 68 -> B (doluluk: 1/12).
+[17:49:28.476] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (22 ms).
+[17:49:28.479] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.478] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.478] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.483] [C3    ] [TUKET   ] Öğe tüketildi: 68 <- B (doluluk: 0/12).
+[17:49:28.484] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.474] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.481] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 10 ms).
+[17:49:28.488] [C1    ] [TUKET   ] Öğe tüketildi: 33 <- A (doluluk: 21/22).
+[17:49:28.489] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.489] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (13 ms).
+[17:49:28.492] [P1    ] [URET    ] Öğe üretildi: 66 -> A (doluluk: 22/22).
+[17:49:28.493] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.484] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.496] [P3    ] [URET    ] Öğe üretildi: 69 -> B (doluluk: 1/12).
+[17:49:28.493] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.498] [C1    ] [TUKET   ] Öğe tüketildi: 35 <- A (doluluk: 21/22).
+[17:49:28.497] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.500] [C2    ] [TUKET   ] Öğe tüketildi: 69 <- B (doluluk: 0/12).
+[17:49:28.501] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.499] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.497] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.499] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (18 ms).
+[17:49:28.507] [P2    ] [URET    ] Öğe üretildi: 64 -> A (doluluk: 22/22).
+[17:49:28.507] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.510] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.509] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 12 ms).
+[17:49:28.512] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.511] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.514] [P3    ] [URET    ] Öğe üretildi: 71 -> B (doluluk: 1/12).
+[17:49:28.513] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 17 ms).
+[17:49:28.517] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.516] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.516] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (4 ms).
+[17:49:28.520] [C2    ] [TUKET   ] Öğe tüketildi: 71 <- B (doluluk: 0/12).
+[17:49:28.522] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.509] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.522] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.525] [P3    ] [URET    ] Öğe üretildi: 72 -> B (doluluk: 1/12).
+[17:49:28.518] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 10 ms).
+[17:49:28.527] [C1    ] [TUKET   ] Öğe tüketildi: 28 <- A (doluluk: 21/22).
+[17:49:28.526] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.529] [C2    ] [TUKET   ] Öğe tüketildi: 72 <- B (doluluk: 0/12).
+[17:49:28.531] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.528] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (14 ms).
+[17:49:28.533] [P1    ] [URET    ] Öğe üretildi: 70 -> A (doluluk: 22/22).
+[17:49:28.528] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.526] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.534] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.537] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.535] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.540] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.538] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.542] [C1    ] [TUKET   ] Öğe tüketildi: 37 <- A (doluluk: 21/22).
+[17:49:28.543] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.534] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.541] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.543] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (25 ms).
+[17:49:28.547] [C3    ] [URET    ] Öğe üretildi: 68 -> A (doluluk: 22/22).
+[17:49:28.546] [P3    ] [URET    ] Öğe üretildi: 74 -> B (doluluk: 1/12).
+[17:49:28.549] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.548] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.551] [C1    ] [TUKET   ] Öğe tüketildi: 39 <- A (doluluk: 21/22).
+[17:49:28.549] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (8 ms).
+[17:49:28.553] [C2    ] [TUKET   ] Öğe tüketildi: 74 <- B (doluluk: 0/12).
+[17:49:28.555] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.552] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (13 ms).
+[17:49:28.558] [P2    ] [URET    ] Öğe üretildi: 73 -> A (doluluk: 22/22).
+[17:49:28.559] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.552] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.548] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.555] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.563] [P3    ] [URET    ] Öğe üretildi: 76 -> B (doluluk: 1/12).
+[17:49:28.559] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.565] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.567] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.568] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.564] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.570] [C2    ] [TUKET   ] Öğe tüketildi: 76 <- B (doluluk: 0/12).
+[17:49:28.569] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 5 ms).
+[17:49:28.572] [C1    ] [TUKET   ] Öğe tüketildi: 40 <- A (doluluk: 21/22).
+[17:49:28.573] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.571] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 8 ms).
+[17:49:28.575] [C3    ] [BEKLE   ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.573] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (6 ms).
+[17:49:28.577] [P1    ] [URET    ] Öğe üretildi: 75 -> A (doluluk: 22/22).
+[17:49:28.564] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.571] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.579] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.579] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.584] [C1    ] [TUKET   ] Öğe tüketildi: 34 <- A (doluluk: 21/22).
+[17:49:28.585] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.585] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (16 ms).
+[17:49:28.587] [P2    ] [URET    ] Öğe üretildi: 77 -> A (doluluk: 22/22).
+[17:49:28.582] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.590] [P3    ] [URET    ] Öğe üretildi: 78 -> B (doluluk: 1/12).
+[17:49:28.591] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.589] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.589] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.595] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.596] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.597] [C1    ] [TUKET   ] Öğe tüketildi: 41 <- A (doluluk: 21/22).
+[17:49:28.591] [C3    ] [KILIT   ] İş parçacığı C3, B koşul beklemesinden uyandı (14 ms).
+[17:49:28.599] [C3    ] [TUKET   ] Öğe tüketildi: 78 <- B (doluluk: 0/12).
+[17:49:28.600] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.598] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.600] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 15 ms).
+[17:49:28.603] [C2    ] [BEKLE   ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (0/12).
+[17:49:28.598] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (2 ms).
+[17:49:28.605] [P1    ] [URET    ] Öğe üretildi: 79 -> A (doluluk: 22/22).
+[17:49:28.604] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 9 ms).
+[17:49:28.607] [P3    ] [URET    ] Öğe üretildi: 80 -> B (doluluk: 1/12).
+[17:49:28.608] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.606] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.608] [C2    ] [KILIT   ] İş parçacığı C2, B koşul beklemesinden uyandı (4 ms).
+[17:49:28.613] [C2    ] [TUKET   ] Öğe tüketildi: 80 <- B (doluluk: 0/12).
+[17:49:28.606] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 9 ms).
+[17:49:28.615] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.614] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.617] [P3    ] [URET    ] Öğe üretildi: 82 -> B (doluluk: 1/12).
+[17:49:28.618] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.614] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.616] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.621] [C1    ] [TUKET   ] Öğe tüketildi: 43 <- A (doluluk: 21/22).
+[17:49:28.621] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.624] [P3    ] [URET    ] Öğe üretildi: 84 -> B (doluluk: 2/12).
+[17:49:28.623] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (6 ms).
+[17:49:28.626] [P2    ] [URET    ] Öğe üretildi: 81 -> A (doluluk: 22/22).
+[17:49:28.625] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.625] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.630] [C2    ] [TUKET   ] Öğe tüketildi: 82 <- B (doluluk: 1/12).
+[17:49:28.627] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.628] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 13 ms).
+[17:49:28.634] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.631] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.631] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.637] [P3    ] [URET    ] Öğe üretildi: 85 -> B (doluluk: 2/12).
+[17:49:28.638] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.623] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.635] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 23 ms).
+[17:49:28.642] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.639] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.644] [C2    ] [TUKET   ] Öğe tüketildi: 84 <- B (doluluk: 1/12).
+[17:49:28.643] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.647] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.646] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.649] [P3    ] [URET    ] Öğe üretildi: 87 -> B (doluluk: 2/12).
+[17:49:28.650] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.646] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.648] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.655] [C1    ] [TUKET   ] Öğe tüketildi: 44 <- A (doluluk: 21/22).
+[17:49:28.654] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.657] [P3    ] [URET    ] Öğe üretildi: 88 -> B (doluluk: 3/12).
+[17:49:28.656] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (21 ms).
+[17:49:28.660] [P1    ] [URET    ] Öğe üretildi: 83 -> A (doluluk: 22/22).
+[17:49:28.661] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.659] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.663] [C2    ] [TUKET   ] Öğe tüketildi: 85 <- B (doluluk: 2/12).
+[17:49:28.659] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.656] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.664] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.669] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.671] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.665] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.668] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.674] [P3    ] [URET    ] Öğe üretildi: 90 -> B (doluluk: 3/12).
+[17:49:28.675] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.672] [C1    ] [TUKET   ] Öğe tüketildi: 45 <- A (doluluk: 21/22).
+[17:49:28.677] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.677] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (33 ms).
+[17:49:28.678] [C3    ] [URET    ] Öğe üretildi: 78 -> A (doluluk: 22/22).
+[17:49:28.679] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.676] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.681] [C2    ] [TUKET   ] Öğe tüketildi: 87 <- B (doluluk: 2/12).
+[17:49:28.682] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.682] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 4 ms).
+[17:49:28.685] [P3    ] [URET    ] Öğe üretildi: 91 -> B (doluluk: 3/12).
+[17:49:28.686] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.686] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.688] [C3    ] [TUKET   ] Öğe tüketildi: 88 <- B (doluluk: 2/12).
+[17:49:28.689] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.680] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.691] [C1    ] [TUKET   ] Öğe tüketildi: 42 <- A (doluluk: 21/22).
+[17:49:28.689] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.694] [C2    ] [TUKET   ] Öğe tüketildi: 90 <- B (doluluk: 1/12).
+[17:49:28.692] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (44 ms).
+[17:49:28.696] [P2    ] [URET    ] Öğe üretildi: 86 -> A (doluluk: 22/22).
+[17:49:28.697] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.695] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.699] [P3    ] [URET    ] Öğe üretildi: 92 -> B (doluluk: 2/12).
+[17:49:28.701] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.692] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.700] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.704] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.704] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.707] [P3    ] [URET    ] Öğe üretildi: 94 -> B (doluluk: 3/12).
+[17:49:28.708] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.695] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.706] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.725] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.714] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.728] [P3    ] [URET    ] Öğe üretildi: 95 -> B (doluluk: 4/12).
+[17:49:28.729] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.729] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.731] [C2    ] [TUKET   ] Öğe tüketildi: 91 <- B (doluluk: 3/12).
+[17:49:28.733] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.726] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 20 ms).
+[17:49:28.735] [C1    ] [TUKET   ] Öğe tüketildi: 47 <- A (doluluk: 21/22).
+[17:49:28.733] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.739] [P3    ] [URET    ] Öğe üretildi: 96 -> B (doluluk: 4/12).
+[17:49:28.741] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.737] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (66 ms).
+[17:49:28.744] [P1    ] [URET    ] Öğe üretildi: 89 -> A (doluluk: 22/22).
+[17:49:28.741] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.746] [C2    ] [TUKET   ] Öğe tüketildi: 92 <- B (doluluk: 3/12).
+[17:49:28.745] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.737] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.748] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.748] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.753] [P3    ] [URET    ] Öğe üretildi: 97 -> B (doluluk: 4/12).
+[17:49:28.751] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.756] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.755] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.759] [C2    ] [TUKET   ] Öğe tüketildi: 94 <- B (doluluk: 3/12).
+[17:49:28.760] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.755] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.757] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.763] [C1    ] [TUKET   ] Öğe tüketildi: 51 <- A (doluluk: 21/22).
+[17:49:28.764] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.766] [C2    ] [TUKET   ] Öğe tüketildi: 95 <- B (doluluk: 2/12).
+[17:49:28.765] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (59 ms).
+[17:49:28.768] [C3    ] [URET    ] Öğe üretildi: 88 -> A (doluluk: 22/22).
+[17:49:28.769] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.767] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.771] [P3    ] [URET    ] Öğe üretildi: 99 -> B (doluluk: 3/12).
+[17:49:28.773] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.765] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.767] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.773] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.777] [C3    ] [TUKET   ] Öğe tüketildi: 96 <- B (doluluk: 2/12).
+[17:49:28.777] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.780] [C1    ] [TUKET   ] Öğe tüketildi: 52 <- A (doluluk: 21/22).
+[17:49:28.781] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.779] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.781] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (54 ms).
+[17:49:28.785] [P2    ] [URET    ] Öğe üretildi: 93 -> A (doluluk: 22/22).
+[17:49:28.779] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.787] [P3    ] [URET    ] Öğe üretildi: 100 -> B (doluluk: 3/12).
+[17:49:28.786] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 1 ms).
+[17:49:28.790] [C1    ] [TUKET   ] Öğe tüketildi: 48 <- A (doluluk: 21/22).
+[17:49:28.792] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.789] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 9 ms).
+[17:49:28.794] [C2    ] [TUKET   ] Öğe tüketildi: 97 <- B (doluluk: 2/12).
+[17:49:28.796] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.792] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (34 ms).
+[17:49:28.798] [P1    ] [URET    ] Öğe üretildi: 98 -> A (doluluk: 22/22).
+[17:49:28.789] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.786] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.799] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.799] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 4 ms).
+[17:49:28.805] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.800] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.807] [C2    ] [TUKET   ] Öğe tüketildi: 99 <- B (doluluk: 1/12).
+[17:49:28.808] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.806] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 10 ms).
+[17:49:28.811] [C1    ] [TUKET   ] Öğe tüketildi: 53 <- A (doluluk: 21/22).
+[17:49:28.808] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 6 ms).
+[17:49:28.813] [P3    ] [URET    ] Öğe üretildi: 101 -> B (doluluk: 2/12).
+[17:49:28.812] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (5 ms).
+[17:49:28.815] [C3    ] [URET    ] Öğe üretildi: 96 -> A (doluluk: 22/22).
+[17:49:28.814] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.814] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.819] [C2    ] [TUKET   ] Öğe tüketildi: 100 <- B (doluluk: 1/12).
+[17:49:28.820] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.817] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.823] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.817] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.820] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.827] [P3    ] [URET    ] Öğe üretildi: 104 -> B (doluluk: 2/12).
+[17:49:28.828] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.812] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.828] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.832] [C2    ] [TUKET   ] Öğe tüketildi: 101 <- B (doluluk: 1/12).
+[17:49:28.824] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 18 ms).
+[17:49:28.834] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.833] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 7 ms).
+[17:49:28.837] [C3    ] [TUKET   ] Öğe tüketildi: 104 <- B (doluluk: 0/12).
+[17:49:28.836] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 3 ms).
+[17:49:28.840] [C1    ] [TUKET   ] Öğe tüketildi: 56 <- A (doluluk: 21/22).
+[17:49:28.841] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.838] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 7 ms).
+[17:49:28.843] [P3    ] [URET    ] Öğe üretildi: 105 -> B (doluluk: 1/12).
+[17:49:28.841] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (16 ms).
+[17:49:28.845] [P2    ] [URET    ] Öğe üretildi: 102 -> A (doluluk: 22/22).
+[17:49:28.847] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.844] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.838] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.847] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 2 ms).
+[17:49:28.851] [C1    ] [TUKET   ] Öğe tüketildi: 58 <- A (doluluk: 21/22).
+[17:49:28.853] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.833] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.853] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (16 ms).
+[17:49:28.856] [P1    ] [URET    ] Öğe üretildi: 103 -> A (doluluk: 22/22).
+[17:49:28.857] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.851] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.860] [P3    ] [URET    ] Öğe üretildi: 107 -> B (doluluk: 2/12).
+[17:49:28.862] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.857] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 6 ms).
+[17:49:28.865] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.866] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 10 ms).
+[17:49:28.867] [C1    ] [TUKET   ] Öğe tüketildi: 60 <- A (doluluk: 21/22).
+[17:49:28.862] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 4 ms).
+[17:49:28.870] [C2    ] [TUKET   ] Öğe tüketildi: 105 <- B (doluluk: 1/12).
+[17:49:28.871] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.869] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.871] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.876] [P3    ] [URET    ] Öğe üretildi: 109 -> B (doluluk: 2/12).
+[17:49:28.878] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.869] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (2 ms).
+[17:49:28.880] [P2    ] [URET    ] Öğe üretildi: 106 -> A (doluluk: 22/22).
+[17:49:28.881] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.881] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 20 ms).
+[17:49:28.883] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.878] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.885] [C2    ] [TUKET   ] Öğe tüketildi: 107 <- B (doluluk: 1/12).
+[17:49:28.884] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 23 ms).
+[17:49:28.888] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.887] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.890] [P3    ] [URET    ] Öğe üretildi: 110 -> B (doluluk: 2/12).
+[17:49:28.891] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.887] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.889] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 11 ms).
+[17:49:28.897] [C1    ] [TUKET   ] Öğe tüketildi: 63 <- A (doluluk: 21/22).
+[17:49:28.896] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.900] [P3    ] [URET    ] Öğe üretildi: 112 -> B (doluluk: 3/12).
+[17:49:28.899] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.899] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (14 ms).
+[17:49:28.904] [C3    ] [URET    ] Öğe üretildi: 104 -> A (doluluk: 22/22).
+[17:49:28.905] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.901] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.901] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:28.909] [C2    ] [TUKET   ] Öğe tüketildi: 109 <- B (doluluk: 2/12).
+[17:49:28.905] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 20 ms).
+[17:49:28.911] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.910] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.914] [C3    ] [TUKET   ] Öğe tüketildi: 110 <- B (doluluk: 1/12).
+[17:49:28.912] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.916] [C1    ] [TUKET   ] Öğe tüketildi: 57 <- A (doluluk: 21/22).
+[17:49:28.917] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.915] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.919] [P3    ] [URET    ] Öğe üretildi: 113 -> B (doluluk: 2/12).
+[17:49:28.920] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.915] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:28.910] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.917] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (27 ms).
+[17:49:28.927] [P1    ] [URET    ] Öğe üretildi: 108 -> A (doluluk: 22/22).
+[17:49:28.928] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.928] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 7 ms).
+[17:49:28.930] [C1    ] [TUKET   ] Öğe tüketildi: 66 <- A (doluluk: 21/22).
+[17:49:28.931] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.924] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.933] [P3    ] [URET    ] Öğe üretildi: 114 -> B (doluluk: 3/12).
+[17:49:28.931] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (18 ms).
+[17:49:28.935] [P2    ] [URET    ] Öğe üretildi: 111 -> A (doluluk: 22/22).
+[17:49:28.936] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.934] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.934] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.940] [C2    ] [TUKET   ] Öğe tüketildi: 112 <- B (doluluk: 2/12).
+[17:49:28.936] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 5 ms).
+[17:49:28.942] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.941] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.944] [P3    ] [URET    ] Öğe üretildi: 117 -> B (doluluk: 3/12).
+[17:49:28.946] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.941] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.943] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 8 ms).
+[17:49:28.949] [C1    ] [TUKET   ] Öğe tüketildi: 64 <- A (doluluk: 21/22).
+[17:49:28.951] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.951] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (7 ms).
+[17:49:28.953] [P1    ] [URET    ] Öğe üretildi: 115 -> A (doluluk: 22/22).
+[17:49:28.949] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.956] [P3    ] [URET    ] Öğe üretildi: 118 -> B (doluluk: 4/12).
+[17:49:28.957] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.955] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:28.957] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 5 ms).
+[17:49:28.960] [C2    ] [TUKET   ] Öğe tüketildi: 113 <- B (doluluk: 3/12).
+[17:49:28.955] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 14 ms).
+[17:49:28.962] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.961] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.964] [P3    ] [URET    ] Öğe üretildi: 119 -> B (doluluk: 4/12).
+[17:49:28.965] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.961] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.963] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 28 ms).
+[17:49:28.969] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.970] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 16 ms).
+[17:49:28.972] [C1    ] [TUKET   ] Öğe tüketildi: 70 <- A (doluluk: 21/22).
+[17:49:28.969] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.974] [P3    ] [URET    ] Öğe üretildi: 121 -> B (doluluk: 5/12).
+[17:49:28.973] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (9 ms).
+[17:49:28.976] [P2    ] [URET    ] Öğe üretildi: 116 -> A (doluluk: 22/22).
+[17:49:28.975] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.975] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 3 ms).
+[17:49:28.982] [C2    ] [TUKET   ] Öğe tüketildi: 114 <- B (doluluk: 4/12).
+[17:49:28.978] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:28.978] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 16 ms).
+[17:49:28.985] [P1    ] [BEKLE   ] İş parçacığı P1, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.983] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:28.983] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 1 ms).
+[17:49:28.989] [P3    ] [URET    ] Öğe üretildi: 122 -> B (doluluk: 5/12).
+[17:49:28.990] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:28.973] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:28.987] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.994] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:28.991] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:28.997] [C2    ] [TUKET   ] Öğe tüketildi: 117 <- B (doluluk: 4/12).
+[17:49:28.996] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:28.999] [C1    ] [TUKET   ] Öğe tüketildi: 68 <- A (doluluk: 21/22).
+[17:49:28.998] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 4 ms).
+[17:49:29.001] [P3    ] [URET    ] Öğe üretildi: 124 -> B (doluluk: 5/12).
+[17:49:29.003] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.000] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (29 ms).
+[17:49:29.005] [C3    ] [URET    ] Öğe üretildi: 110 -> A (doluluk: 22/22).
+[17:49:29.009] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:28.998] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.006] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.012] [P3    ] [URET    ] Öğe üretildi: 125 -> B (doluluk: 6/12).
+[17:49:29.000] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:29.013] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.013] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini aldı (bekleme: 3 ms).
+[17:49:29.016] [C3    ] [TUKET   ] Öğe tüketildi: 118 <- B (doluluk: 5/12).
+[17:49:29.016] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:29.018] [C1    ] [TUKET   ] Öğe tüketildi: 73 <- A (doluluk: 21/22).
+[17:49:29.017] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 2 ms).
+[17:49:29.020] [C2    ] [TUKET   ] Öğe tüketildi: 119 <- B (doluluk: 4/12).
+[17:49:29.019] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:29.019] [P1    ] [KILIT   ] İş parçacığı P1, A koşul beklemesinden uyandı (32 ms).
+[17:49:29.023] [P1    ] [URET    ] Öğe üretildi: 120 -> A (doluluk: 22/22).
+[17:49:29.024] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:29.021] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 4 ms).
+[17:49:29.026] [P3    ] [URET    ] Öğe üretildi: 126 -> B (doluluk: 5/12).
+[17:49:29.027] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.024] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:29.029] [C1    ] [TUKET   ] Öğe tüketildi: 75 <- A (doluluk: 21/22).
+[17:49:29.021] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.017] [C3    ] [KILIT   ] İş parçacığı C3, B kilidini bıraktı.
+[17:49:29.030] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.033] [P3    ] [URET    ] Öğe üretildi: 128 -> B (doluluk: 6/12).
+[17:49:29.030] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 2 ms).
+[17:49:29.035] [P1    ] [URET    ] Öğe üretildi: 127 -> A (doluluk: 22/22).
+[17:49:29.034] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.034] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.040] [C2    ] [TUKET   ] Öğe tüketildi: 121 <- B (doluluk: 5/12).
+[17:49:29.041] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.037] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (41 ms).
+[17:49:29.044] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:29.041] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.046] [P3    ] [URET    ] Öğe üretildi: 129 -> B (doluluk: 6/12).
+[17:49:29.030] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:29.045] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini aldı (bekleme: 2 ms).
+[17:49:29.049] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:29.047] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.047] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 1 ms).
+[17:49:29.053] [C2    ] [TUKET   ] Öğe tüketildi: 122 <- B (doluluk: 5/12).
+[17:49:29.050] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 0 ms).
+[17:49:29.055] [C1    ] [TUKET   ] Öğe tüketildi: 77 <- A (doluluk: 21/22).
+[17:49:29.054] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.054] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.060] [P3    ] [URET    ] Öğe üretildi: 130 -> B (doluluk: 6/12).
+[17:49:29.061] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.056] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (11 ms).
+[17:49:29.063] [P2    ] [URET    ] Öğe üretildi: 123 -> A (doluluk: 22/22).
+[17:49:29.064] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:29.062] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.067] [C2    ] [TUKET   ] Öğe tüketildi: 124 <- B (doluluk: 5/12).
+[17:49:29.056] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:29.037] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:29.069] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini aldı (bekleme: 0 ms).
+[17:49:29.114] [P2    ] [BEKLE   ] İş parçacığı P2, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:29.092] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 27 ms).
+[17:49:29.121] [P3    ] [URET    ] Öğe üretildi: 131 -> B (doluluk: 6/12).
+[17:49:29.194] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.092] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.156] [SISTEM] [BILGI   ] Çalışma süresi (1 sn) doldu; temiz kapanış başlatılıyor.
+[17:49:29.118] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini aldı (bekleme: 8 ms).
+[17:49:29.228] [C1    ] [TUKET   ] Öğe tüketildi: 79 <- A (doluluk: 21/22).
+[17:49:29.226] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 14, tespit: 0).
+[17:49:29.204] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini aldı (bekleme: 0 ms).
+[17:49:29.244] [P3    ] [URET    ] Öğe üretildi: 134 -> B (doluluk: 7/12).
+[17:49:29.248] [P3    ] [KILIT   ] İş parçacığı P3, B kilidini bıraktı.
+[17:49:29.252] [P3    ] [BILGI   ] Üretici sonlandı (üretilen: 70).
+[17:49:29.236] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini aldı (bekleme: 123 ms).
+[17:49:29.258] [P1    ] [URET    ] Öğe üretildi: 133 -> A (doluluk: 22/22).
+[17:49:29.262] [P1    ] [KILIT   ] İş parçacığı P1, A kilidini bıraktı.
+[17:49:29.268] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 35).
+[17:49:29.236] [C1    ] [KILIT   ] İş parçacığı C1, A kilidini bıraktı.
+[17:49:29.273] [C1    ] [BILGI   ] Tüketici sonlandı (tüketilen: 55).
+[17:49:29.248] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini aldı (bekleme: 27 ms).
+[17:49:29.281] [C2    ] [TUKET   ] Öğe tüketildi: 125 <- B (doluluk: 6/12).
+[17:49:29.295] [C2    ] [KILIT   ] İş parçacığı C2, B kilidini bıraktı.
+[17:49:29.298] [C2    ] [BILGI   ] Tüketici sonlandı (tüketilen: 49).
+[17:49:29.262] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (211 ms).
+[17:49:29.311] [C3    ] [BEKLE   ] İş parçacığı C3, A tamponu dolu olduğu için bekliyor (22/22).
+[17:49:29.314] [P2    ] [KILIT   ] İş parçacığı P2, A koşul beklemesinden uyandı (195 ms).
+[17:49:29.318] [P2    ] [KILIT   ] İş parçacığı P2, A kilidini bıraktı.
+[17:49:29.322] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 28).
+[17:49:29.318] [C3    ] [KILIT   ] İş parçacığı C3, A koşul beklemesinden uyandı (3 ms).
+[17:49:29.349] [C3    ] [KILIT   ] İş parçacığı C3, A kilidini bıraktı.
+[17:49:29.351] [C3    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 15, üretilen: 14, elde kalan: 1).
+[17:49:29.356] [SISTEM] [BILGI   ] Tüm iş parçacıkları (6) temiz biçimde sonlandı.

@@ -4,6 +4,7 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 /*
  * Satır içindeki "//" yorum işaretinden itibaren olan kısmı keser.
@@ -53,5 +54,22 @@ void uyku_bekle_kontrol(int ms, atomic_bool *kapanis_istendi);
  * Süre ölçümü için monotonik saat üzerinden milisaniye cinsinden zaman döndürür.
  */
 long monotonik_simdi_ms(void);
+
+/*
+ * Yüksek hassasiyetli performans ölçümleri için CLOCK_MONOTONIC üzerinden
+ * nanosaniye cinsinden zaman damgası döndürür.
+ */
+uint64_t monotonik_simdi_ns(void);
+
+/*
+ * İş parçacığı güvenli, durum tabanlı basit sözde rastgele sayı üreteci (xorshift32).
+ */
+uint32_t rastgele_sonraki(uint32_t *durum);
+
+/*
+ * Kurban seçilen iş parçacığı için sınırlı üstel + rastgele (jitter) geri
+ * çekilme süresini milisaniye cinsinden hesaplar.
+ */
+int geri_cekilme_hesapla_ms(uint32_t *rng_durum, int ardisik_kurban);
 
 #endif /* UTILS_H */

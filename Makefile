@@ -15,10 +15,12 @@ SRCS := src/main.c \
         src/common/config.c \
         src/common/logger.c \
         src/common/sync.c \
-        src/common/buffer.c
+        src/common/buffer.c \
+        src/common/deadlock.c \
+        src/common/metrics.c
 OBJS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
-.PHONY: all clean
+.PHONY: all clean deneyler
 
 all: $(TARGET)
 
@@ -28,7 +30,8 @@ $(TARGET): $(OBJS)
 # Başlık dosyası değişikliklerinde ilgili .o dosyalarının yeniden derlenmesini sağla
 $(BUILD_DIR)/main.o: src/main.c src/producer.h src/consumer.h \
                      src/common/buffer.h src/common/config.h \
-                     src/common/logger.h src/common/sync.h \
+                     src/common/deadlock.h src/common/logger.h \
+                     src/common/metrics.h src/common/sync.h \
                      src/common/task.h src/common/utils.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -73,5 +76,23 @@ $(BUILD_DIR)/common/buffer.o: src/common/buffer.c src/common/buffer.h \
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD_DIR)/common/deadlock.o: src/common/deadlock.c src/common/deadlock.h \
+                                src/common/buffer.h src/common/config.h \
+                                src/common/logger.h src/common/sync.h \
+                                src/common/utils.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/common/metrics.o: src/common/metrics.c src/common/metrics.h \
+                               src/common/buffer.h src/common/config.h \
+                               src/common/deadlock.h src/common/logger.h \
+                               src/common/sync.h src/common/task.h \
+                               src/common/utils.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
+
+deneyler:
+	bash deneyleri_calistir.sh

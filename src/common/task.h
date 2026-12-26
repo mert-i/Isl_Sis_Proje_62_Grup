@@ -7,6 +7,7 @@
 #include "common/sync.h"
 
 #include <stdatomic.h>
+#include <stdbool.h>
 
 /*
  * Üretici, tüketici ve tüketici-üretici iş parçacıklarına aktarılan
@@ -21,6 +22,11 @@ typedef struct {
     Logger *logger;                      /* İş parçacığı güvenli loglayıcı */
     atomic_bool *kapanis_istendi;        /* Ortak temiz kapanış bayrağı */
     atomic_int *veri_sayaci;             /* Üretilen benzersiz tamsayı sayacı */
+
+    /* Deney 3 (kilit_testi:1) için zıt sıralı kesilebilir kaynak kilitleri */
+    bool kilit_testi_etkin;
+    KaynakKilidi *ilk_kilit;
+    KaynakKilidi *ikinci_kilit;
 
     /* İş parçacığı sona erdikten sonra ana iş parçacığı tarafından okunur */
     unsigned long uretilen;              /* Tampona başarıyla eklenen öğe */

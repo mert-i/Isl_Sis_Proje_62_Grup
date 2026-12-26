@@ -11,7 +11,8 @@
 
 /* Olay türünün mevcut ayrıntı seviyesinde yazılıp yazılmayacağını belirler */
 static bool tur_etkin_mi(LogSeviyesi seviye, LogTuru tur) {
-    if (tur == LOG_TUR_BILGI || tur == LOG_TUR_UYARI || tur == LOG_TUR_HATA) {
+    if (tur == LOG_TUR_BILGI || tur == LOG_TUR_UYARI ||
+        tur == LOG_TUR_HATA || tur == LOG_TUR_DEADLOCK) {
         return true;
     }
     if (tur == LOG_TUR_URET || tur == LOG_TUR_TUKET || tur == LOG_TUR_BEKLE) {
@@ -23,14 +24,15 @@ static bool tur_etkin_mi(LogSeviyesi seviye, LogTuru tur) {
 
 static const char *log_turu_etiketi(LogTuru tur) {
     switch (tur) {
-        case LOG_TUR_BILGI: return "BILGI";
-        case LOG_TUR_UYARI: return "UYARI";
-        case LOG_TUR_HATA:  return "HATA";
-        case LOG_TUR_URET:  return "URET";
-        case LOG_TUR_TUKET: return "TUKET";
-        case LOG_TUR_BEKLE: return "BEKLE";
-        case LOG_TUR_KILIT: return "KILIT";
-        default:            return "GENEL";
+        case LOG_TUR_BILGI:    return "BILGI";
+        case LOG_TUR_UYARI:    return "UYARI";
+        case LOG_TUR_HATA:     return "HATA";
+        case LOG_TUR_DEADLOCK: return "DEADLOCK";
+        case LOG_TUR_URET:     return "URET";
+        case LOG_TUR_TUKET:    return "TUKET";
+        case LOG_TUR_BEKLE:    return "BEKLE";
+        case LOG_TUR_KILIT:    return "KILIT";
+        default:               return "GENEL";
     }
 }
 
@@ -213,14 +215,22 @@ void logger_yaz(Logger *logger,
     pthread_mutex_lock(&logger->kilit);
 
     if (logger->ekrana_yaz) {
-        FILE *akis = (tur == LOG_TUR_HATA || tur == LOG_TUR_UYARI) ? stderr : stdout;
-        fprintf(akis, "[%s] [%-6s] [%-5s] %s\n",
+        FILE *akis = (tur == LOG_TUR_HATA || tur == LOG_TUR_UYARI || tur == LOG_TUR_DEADLOCK)
+                         ? stderr
+                         : stdout;
+        fprintf(akis, "[%s] [%-6s] [%-8s] %s\n",
                 zaman_metni, gorunen_kimlik, etiket, icerik);
+        if (tur == LOG_TUR_DEADLOCK) {
+            fflush(akis);
+        }
     }
 
     if (logger->dosya != NULL) {
-        fprintf(logger->dosya, "[%s] [%-6s] [%-5s] %s\n",
+        fprintf(logger->dosya, "[%s] [%-6s] [%-8s] %s\n",
                 zaman_metni, gorunen_kimlik, etiket, icerik);
+        if (tur == LOG_TUR_DEADLOCK) {
+            fflush(logger->dosya);
+        }
     }
 
     pthread_mutex_unlock(&logger->kilit);

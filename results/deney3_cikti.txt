@@ -1,0 +1,131 @@
+[17:51:31.658] [IZLEYICI] [DEADLOCK] === KİLİTLENME TESPİT EDİLDİ (#1) ===
+[17:51:31.661] [IZLEYICI] [DEADLOCK] Tür: Döngüsel kaynak kilidi beklemesi (Wait-for Graph DFS)
+[17:51:31.663] [IZLEYICI] [DEADLOCK] Döngü: C1 --(bekler: B)--> C3 --(bekler: A)--> C1
+[17:51:31.664] [IZLEYICI] [DEADLOCK] Bloke olan iş parçacıkları (9/9):
+[17:51:31.666] [IZLEYICI] [DEADLOCK]   - P1 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (46 ms)
+[17:51:31.668] [IZLEYICI] [DEADLOCK]   - P2 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (46 ms)
+[17:51:31.669] [IZLEYICI] [DEADLOCK]   - P3 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (45 ms)
+[17:51:31.671] [IZLEYICI] [DEADLOCK]   - P4 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (44 ms)
+[17:51:31.673] [IZLEYICI] [DEADLOCK]   - C1 | durum: Kilit Bekliyor | tuttuğu: [A] | beklediği: B (52 ms)
+[17:51:31.674] [IZLEYICI] [DEADLOCK]   - C2 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (53 ms)
+[17:51:31.676] [IZLEYICI] [DEADLOCK]   - C5 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: A (53 ms)
+[17:51:31.677] [IZLEYICI] [DEADLOCK]   - C3 | durum: Kilit Bekliyor | tuttuğu: [B] | beklediği: A (50 ms)
+[17:51:31.679] [IZLEYICI] [DEADLOCK]   - C4 | durum: Kilit Bekliyor | tuttuğu: [yok] | beklediği: B (51 ms)
+[17:51:31.681] [IZLEYICI] [DEADLOCK] Kaynak çekişmesi (contention):
+[17:51:31.682] [IZLEYICI] [DEADLOCK]   - Kaynak A (doluluk: 0/5) | tutan (1): [C1] | bekleyen (5): [P1, P2, C2, C5, C3]
+[17:51:31.684] [IZLEYICI] [DEADLOCK]   - Kaynak B (doluluk: 0/5) | tutan (1): [C3] | bekleyen (4): [P3, P4, C1, C4]
+=== Yapılandırma Özeti ===
+Çalışma süresi: 60 saniye
+Kilit testi (zıt sıra): etkin
+Otomatik kurtarma: kapalı
+
+Tamponlar (2):
+  - A [boyut: 5]
+  - B [boyut: 5]
+
+İş Parçacıkları (9):
+  - P1     | Üretici         | -> A | aralık: 10 ms
+  - P2     | Üretici         | -> A | aralık: 10 ms
+  - P3     | Üretici         | -> B | aralık: 10 ms
+  - P4     | Üretici         | -> B | aralık: 10 ms
+  - C1     | Tüketici        | A -> | aralık: 10 ms
+  - C2     | Tüketici        | A -> | aralık: 10 ms
+  - C5     | Tüketici        | A -> | aralık: 10 ms
+  - C3     | Tüketici        | B -> | aralık: 10 ms
+  - C4     | Tüketici        | B -> | aralık: 10 ms
+
+Dağılım: 4 üretici, 5 tüketici, 0 tüketici-üretici
+
+Log seviyesi: sessiz (0)
+Log dosyası: results/deney3.log
+
+[17:51:31.600] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 60 sn, tampon: 2, iş parçacığı: 9).
+[17:51:31.601] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms, kilit testi etkin).
+[17:51:31.601] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 10 ms, kilit testi etkin).
+[17:51:31.601] [P3    ] [BILGI   ] Üretici başlatıldı (-> B, aralık: 10 ms, kilit testi etkin).
+[17:51:31.602] [P4    ] [BILGI   ] Üretici başlatıldı (-> B, aralık: 10 ms, kilit testi etkin).
+[17:51:31.602] [C1    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C2    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C5    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C3    ] [BILGI   ] Tüketici başlatıldı (B ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [C4    ] [BILGI   ] Tüketici başlatıldı (B ->, işlem süresi: 10 ms, kilit testi etkin).
+[17:51:31.602] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:52:31.602] [SISTEM] [BILGI   ] Çalışma süresi (60 sn) doldu; temiz kapanış başlatılıyor.
+[17:52:31.603] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 1189, tespit: 1).
+[17:52:31.605] [P4    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C1    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [C4    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [C2    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C5    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.605] [C3    ] [BILGI   ] Tüketici sonlandı (tüketilen: 0).
+[17:52:31.605] [P3    ] [BILGI   ] Üretici sonlandı (üretilen: 0).
+[17:52:31.614] [SISTEM] [BILGI   ] Tüm iş parçacıkları (9) temiz biçimde sonlandı.
+
+=== Simülasyon Özeti ===
+İş Parçacığı İstatistikleri:
+  Kimlik | Tür             |  Üretilen | Tüketilen | Elde Kalan
+  -------+------------------+------------+------------+-----------
+  P1     | Üretici         |          0 |          0 |          0
+  P2     | Üretici         |          0 |          0 |          0
+  P3     | Üretici         |          0 |          0 |          0
+  P4     | Üretici         |          0 |          0 |          0
+  C1     | Tüketici        |          0 |          0 |          0
+  C2     | Tüketici        |          0 |          0 |          0
+  C5     | Tüketici        |          0 |          0 |          0
+  C3     | Tüketici        |          0 |          0 |          0
+  C4     | Tüketici        |          0 |          0 |          0
+
+Tampon İstatistikleri:
+  Tampon | Kapasite |    Eklenen | Çıkarılan |      Kalan | Durum
+  -------+----------+------------+------------+------------+--------
+  A      |        5 |          0 |          0 |          0 | TUTARLI
+  B      |        5 |          0 |          0 |          0 | TUTARLI
+
+Tutarlılık Kontrolü:
+  Toplam üretilen (P + R)             : 0
+  Toplam tüketilen (C + R) + kalan    : 0 (0 + 0)
+  Saf üretilen (P)                    : 0
+  Saf tüketilen (C) + tampon + elde   : 0 (0 + 0 + 0)
+  Sonuç: TUTARLI (kayıp/çift öğe yok)
+
+Kilitlenme (Deadlock) Analizi:
+  Toplam tarama sayısı                : 1189
+  Döngüsel kilit kilitlenmesi         : 1
+  Tampon bekleme kilitlenmesi         : 0
+  Toplam benzersiz kilitlenme         : 1
+  Kilitlenme sıklığı (olay/dk)        : 1.00
+  Otomatik kurtarma (kurban) sayısı   : 0
+  En yüksek eşzamanlı bloke iş parç.  : 9
+
+=== Performans Metrikleri (CLOCK_MONOTONIC / getrusage) ===
+Ölçüm süresi                        : 60.013 sn
+Toplam verim (tüm tampon çıkışları) : 0.00 öğe/sn (0 öğe)
+Saf tüketici verimi                 : 0.00 öğe/sn (0 öğe)
+Ort. öğenin tamponda kalış süresi   : 0.000 ms
+Ort. işlem başı bekleme süresi      : - (tamamlanan işlem yok)
+Toplam bloke süreleri (ms)          : kilit=539957.838 | dolu=0.000 | boş=0.000 | toplam=539957.838
+Kilitlenme                          : 1 olay (1.00 olay/dk) [döngü=1, tampon=0, kurtarma=0]
+CPU kullanımı (getrusage)           : 1.116 sn (user=0.359, sys=0.757) | %1.86
+
+Tampon Bazlı Metrikler:
+  Tampon | Kapasite | Tüketilen | Verim(ö/sn) |  Ort.Kuyruk(ms)
+  -------+----------+------------+--------------+----------------
+  A      |        5 |          0 |         0.00 |           0.000
+  B      |        5 |          0 |         0.00 |           0.000
+
+İş Parçacığı Bloke ve Bekleme Süreleri (ms, uyku hariç):
+  Kimlik | Tür             |      Kilit |       Dolu |       Boş |     Toplam | İşlemBaşıOrt
+  -------+------------------+------------+------------+------------+------------+-------------
+  P1     | Üretici         |  59992.824 |      0.000 |      0.000 |  59992.824 |            -
+  P2     | Üretici         |  59992.171 |      0.000 |      0.000 |  59992.171 |            -
+  P3     | Üretici         |  59991.080 |      0.000 |      0.000 |  59991.080 |            -
+  P4     | Üretici         |  59990.606 |      0.000 |      0.000 |  59990.606 |            -
+  C1     | Tüketici        |  59998.290 |      0.000 |      0.000 |  59998.290 |            -
+  C2     | Tüketici        |  59999.865 |      0.000 |      0.000 |  59999.865 |            -
+  C5     | Tüketici        |  59999.131 |      0.000 |      0.000 |  59999.131 |            -
+  C3     | Tüketici        |  59996.173 |      0.000 |      0.000 |  59996.173 |            -
+  C4     | Tüketici        |  59997.698 |      0.000 |      0.000 |  59997.698 |            -
+
+Metrikler CSV dosyasına kaydedildi: results/deney3.csv

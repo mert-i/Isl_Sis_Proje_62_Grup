@@ -44,6 +44,10 @@ typedef struct {
 typedef struct {
     int calisma_suresi_sn;                   /* t:<sn> değeri */
     bool sure_verildi;
+    bool kilit_testi_etkin;                  /* kilit_testi:1 (Deney 3) */
+    bool kilit_testi_verildi;
+    bool kurtarma_etkin;                     /* kurtarma:1 (otomatik kurban seçimi) */
+    bool kurtarma_verildi;
     TamponBilgisi tamponlar[MAKS_TAMPON];
     size_t tampon_sayisi;
     IsParcacigiBilgisi is_parcaciklari[MAKS_IS_PARCACIGI];

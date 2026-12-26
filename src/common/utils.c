@@ -144,3 +144,37 @@ long monotonik_simdi_ms(void) {
     }
     return (long)ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
 }
+
+uint64_t monotonik_simdi_ns(void) {
+    struct timespec ts;
+    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
+        return 0;
+    }
+    return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
+
+uint32_t rastgele_sonraki(uint32_t *durum) {
+    uint32_t x = (durum != NULL && *durum != 0) ? *durum : 0x9E3779B9U;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    if (durum != NULL) {
+        *durum = x;
+    }
+    return x;
+}
+
+int geri_cekilme_hesapla_ms(uint32_t *rng_durum, int ardisik_kurban) {
+    int adim = (ardisik_kurban > 0) ? (ardisik_kurban - 1) : 0;
+    if (adim > 4) {
+        /* Üst sınırı 80 ms tabanda tut (maks ~120 ms) */
+        adim = 4;
+    }
+
+    int taban_ms = 5 << adim; /* 5, 10, 20, 40, 80 ms */
+    uint32_t r = rastgele_sonraki(rng_durum);
+    int jitter_ms = (int)(r % (uint32_t)(taban_ms + 1));
+    int sure_ms = (taban_ms / 2) + jitter_ms;
+
+    return (sure_ms < 2) ? 2 : sure_ms;
+}

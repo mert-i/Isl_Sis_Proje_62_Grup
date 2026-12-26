@@ -1,0 +1,29 @@
+[17:54:31.905] [SISTEM] [BILGI   ] Simülasyon başlatılıyor (süre: 60 sn, tampon: 2, iş parçacığı: 12).
+[17:54:31.906] [P1    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 100 ms).
+[17:54:31.906] [P2    ] [BILGI   ] Üretici başlatıldı (-> A, aralık: 100 ms).
+[17:54:31.906] [C1    ] [BILGI   ] Tüketici-Üretici başlatıldı (A -> B, süre: 10 ms).
+[17:54:31.906] [C2    ] [BILGI   ] Tüketici-Üretici başlatıldı (A -> B, süre: 10 ms).
+[17:54:31.907] [C3    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C4    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C5    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C6    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C7    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C8    ] [BILGI   ] Tüketici-Üretici başlatıldı (B -> A, süre: 10 ms).
+[17:54:31.907] [C9    ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:54:31.907] [C10   ] [BILGI   ] Tüketici başlatıldı (A ->, işlem süresi: 10 ms).
+[17:54:31.907] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi başlatıldı (tarama: 50 ms, kurtarma: kapalı).
+[17:55:31.907] [SISTEM] [BILGI   ] Çalışma süresi (60 sn) doldu; temiz kapanış başlatılıyor.
+[17:55:31.914] [IZLEYICI] [BILGI   ] Kilitlenme izleyicisi durduruldu (tarama: 1189, tespit: 0).
+[17:55:31.916] [C2    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 594, üretilen: 594, elde kalan: 0).
+[17:55:31.916] [C1    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 594, üretilen: 594, elde kalan: 0).
+[17:55:31.916] [C10   ] [BILGI   ] Tüketici sonlandı (tüketilen: 594).
+[17:55:31.917] [C9    ] [BILGI   ] Tüketici sonlandı (tüketilen: 594).
+[17:55:31.917] [C4    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.917] [C3    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.917] [C5    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.917] [C6    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.917] [C7    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.917] [C8    ] [BILGI   ] Tüketici-Üretici sonlandı (tüketilen: 198, üretilen: 198, elde kalan: 0).
+[17:55:31.953] [P1    ] [BILGI   ] Üretici sonlandı (üretilen: 594).
+[17:55:31.953] [P2    ] [BILGI   ] Üretici sonlandı (üretilen: 594).
+[17:55:31.958] [SISTEM] [BILGI   ] Tüm iş parçacıkları (12) temiz biçimde sonlandı.
