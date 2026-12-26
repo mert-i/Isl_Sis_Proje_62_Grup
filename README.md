@@ -9,6 +9,8 @@ Sakarya Üniversitesi Bilgisayar Mühendisliği Bölümü İşletim Sistemleri d
 | Mert İNCE | B231210012 |
 | Eymen ÇALIŞKAN | B231210022 |
 
+**GitHub Deposu:** https://github.com/mert-i/Isl_Sis_Proje_62_Grup
+
 ---
 
 ## Hedef Ortam ve Derleme
